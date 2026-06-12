@@ -1,0 +1,127 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  path?: string;          // e.g. "id/" or "id/layanan/slf-bangunan-existing/"
+  ogImage?: string;       // absolute URL or path; defaults to logo
+  jsonLd?: object | object[];  // page-level schema (Service, FAQPage, etc.)
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path = '',
+  ogImage,
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = 'https://pbgslf.com';
+const canonicalUrl = `${siteUrl}/${path}`.replace(/\/+$/, '/');
+const ogImageUrl = ogImage ?? `${siteUrl}/assets/img/logo-jkk.png`;
+
+// hreflang: derive en path from id path (Fase 3 placeholder)
+const idPath  = path.startsWith('en/') ? path.replace(/^en\//, 'id/') : path.startsWith('id/') ? path : `id/${path}`;
+const enPath  = idPath.replace(/^id\//, 'en/');
+const hrefId  = `${siteUrl}/${idPath}`.replace(/([^:])\/+$/, '$1/');
+const hrefEn  = `${siteUrl}/${enPath}`.replace(/([^:])\/+$/, '$1/');
+
+// Global ProfessionalService schema — verbatim per PRD §6.3
+const globalSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Jiwa Karya Konsultan (JKK)",
+  "description": "Konsultan spesialis Sertifikat Laik Fungsi (SLF) bangunan existing di Kabupaten Badung, Bali. Dipimpin arsitek berlisensi IAI.",
+  "url": "https://pbgslf.com/",
+  "image": "https://pbgslf.com/assets/img/logo-jkk.png",
+  "telephone": "+6281353873296",
+  "foundingDate": "2021",
+  "hasMap": "https://maps.app.goo.gl/cxLQG4BP2KMtjyJk6",
+  "founder": { "@type": "Person", "name": "Ar. Ir. I Made Teguh Budiana, S.T., IAI" },
+  "areaServed": [
+    { "@type": "AdministrativeArea", "name": "Kabupaten Badung" },
+    { "@type": "Place", "name": "Canggu" },
+    { "@type": "Place", "name": "Seminyak" },
+    { "@type": "Place", "name": "Kuta Utara" },
+    { "@type": "Place", "name": "Kuta Selatan" }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Pantai Batu Bolong No. 1B",
+    "addressLocality": "Canggu, Kuta Utara",
+    "addressRegion": "Bali",
+    "postalCode": "80361",
+    "addressCountry": "ID"
+  },
+  "knowsAbout": [
+    "Sertifikat Laik Fungsi",
+    "SLF bangunan existing",
+    "PBG",
+    "Pengkajian Teknis Bangunan",
+    "SIMBG"
+  ],
+  "sameAs": ["https://www.instagram.com/pbgslf_bali"]
+};
+
+const allSchemas = [globalSchema, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+---
+
+<!doctype html>
+<html lang={path.startsWith('en/') ? 'en' : 'id'}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Title & description -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+  <!-- Canonical -->
+  <link rel="canonical" href={canonicalUrl} />
+
+  <!-- hreflang (PRD §6.5) — EN rendered as placeholder until Fase 3 -->
+  <link rel="alternate" hreflang="id" href={hrefId} />
+  <link rel="alternate" hreflang="en" href={hrefEn} />
+  <link rel="alternate" hreflang="x-default" href={hrefId} />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:site_name" content="Jiwa Karya Konsultan" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png" />
+
+  <!-- Preconnect / preload for heading font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- JSON-LD: global + page-level schemas -->
+  {allSchemas.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+
+  <!-- Tracking stub (defer — no-op until IDs filled) -->
+  <script src="/assets/js/tracking.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <slot />
+</body>
+</html>

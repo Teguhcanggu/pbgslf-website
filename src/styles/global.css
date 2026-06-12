@@ -1,0 +1,106 @@
+/* Import fonts — latin subset, display:swap */
+@import '@fontsource-variable/fraunces/index.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-heading: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-ink-700;
+    overflow-x: hidden;
+  }
+
+  /* Focus visible — WCAG AA */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-clay;
+    outline-style: solid;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply font-semibold;
+  }
+}
+
+@layer components {
+  /* Section spacing rhythm */
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .section-sm {
+    @apply py-10 md:py-16;
+  }
+
+  /* Container */
+  .container-content {
+    @apply max-w-content mx-auto px-5 md:px-8 lg:px-10;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-clay text-white font-semibold
+           px-6 py-3.5 rounded-lg transition-all duration-200
+           hover:bg-[#a85e2e] hover:shadow-card focus-visible:ring-2 focus-visible:ring-clay;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-transparent text-white font-semibold
+           px-6 py-3.5 rounded-lg border border-white/30 transition-all duration-200
+           hover:bg-white/10 hover:border-white/60 focus-visible:ring-2 focus-visible:ring-white;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 bg-transparent text-ink font-semibold
+           px-6 py-3.5 rounded-lg border border-ink/20 transition-all duration-200
+           hover:bg-sand hover:border-ink/40;
+  }
+
+  .btn-urgent {
+    @apply inline-flex items-center gap-2 bg-urgent text-white font-semibold
+           px-6 py-3.5 rounded-lg transition-all duration-200
+           hover:bg-[#9b2f24] hover:shadow-card;
+  }
+
+  /* Card base */
+  .card {
+    @apply bg-white rounded-xl shadow-card p-6 transition-shadow duration-200
+           hover:shadow-card-hover;
+  }
+
+  /* Trust badge */
+  .trust-badge {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-ink/70
+           border border-ink/10 rounded-full px-4 py-1.5 bg-white/60;
+  }
+}
+
+@layer utilities {
+  /* Heading utility */
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  /* Smooth underline animation */
+  .link-underline {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:h-px
+           after:w-0 after:bg-clay after:transition-all after:duration-200
+           hover:after:w-full;
+  }
+}

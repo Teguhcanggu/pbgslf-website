@@ -1,0 +1,300 @@
+---
+import Base from '../../layouts/Base.astro';
+import UrgencyBanner from '../../components/UrgencyBanner.astro';
+import Header from '../../components/Header.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import Footer from '../../components/Footer.astro';
+import StickyWhatsApp from '../../components/StickyWhatsApp.astro';
+
+const pageTitle = 'Studi Kasus — Proyek Perizinan JKK di Badung, Bali';
+const pageDesc  = 'Contoh proyek perizinan PBG & SLF yang ditangani Jiwa Karya Konsultan di Kabupaten Badung: vila, padel club, ruko, klinik, kawasan realestat. Foto proyek menyusul.';
+const pagePath  = 'id/studi-kasus/';
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://pbgslf.com/id/" },
+    { "@type": "ListItem", "position": 2, "name": "Studi Kasus", "item": "https://pbgslf.com/id/studi-kasus/" }
+  ]
+};
+
+const waLink = 'https://wa.me/6281353873296?text=Halo%20JKK%2C%20saya%20ingin%20konsultasi%20SLF%20untuk%20bangunan%20saya.%20Lokasi%3A%20';
+
+/**
+ * Data studi kasus anonim — semua nama klien/pemilik tidak dicantumkan.
+ * Sumber: data/portfolio/portfolio-drive.md + portfolio-notion.md (2026-06-09).
+ * Studi kasus ditampilkan anonim.
+ */
+const cases = [
+  {
+    id: 'padel-umalas',
+    label: 'Fasilitas Olahraga',
+    title: 'Padel Club Komersial',
+    meta: 'Umalas, Badung · PBG + SLF · 2026',
+    color: 'bg-navy',
+    accentColor: 'text-white/40',
+    iconPaths: [
+      'M3 10h18M3 14h18M10 3v18M14 3v18',
+    ],
+    challenge: 'Bangunan fasilitas olahraga padel berdiri tanpa PBG/IMB. Dokumen teknis MEP belum tersedia.',
+    result: 'Pengkajian teknis multi-disiplin (arsitektur, struktur, MEP, proteksi kebakaran) + as-built drawing + pengajuan PBG & SLF via SIMBG.',
+  },
+  {
+    id: 'villa-pererenan',
+    label: 'Vila Komersial',
+    title: 'Vila di Pererenan',
+    meta: 'Pererenan, Kuta Utara · SLF · 2023',
+    color: 'bg-charcoal',
+    accentColor: 'text-white/40',
+    iconPaths: [
+      'M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25',
+    ],
+    challenge: 'Vila existing beroperasi tanpa SLF. Data pengukuran dan SLD (single line diagram kelistrikan) perlu dibuat dari awal.',
+    result: 'Survei lapangan, pembuatan SLD, penyusunan dokumen pengkajian teknis, dan pengurusan SLF hingga terbit.',
+  },
+  {
+    id: 'hunian-canggu',
+    label: 'Hunian Multi-Unit',
+    title: '±5 Unit Hunian Canggu',
+    meta: 'Canggu, Badung · SLF · 2025',
+    color: 'bg-clay',
+    accentColor: 'text-white/50',
+    iconPaths: [
+      'M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z',
+    ],
+    challenge: 'Lima unit hunian perorangan di kawasan Canggu membutuhkan SLF tersendiri, masing-masing dengan kondisi dokumen yang berbeda.',
+    result: 'Pengurusan SLF paralel untuk 5 unit, pengkajian teknis per unit, koordinasi terpadu hingga seluruh SLF terbit.',
+  },
+  {
+    id: 'klinik-jimbaran',
+    label: 'Fasilitas Kesehatan',
+    title: 'Klinik di Jimbaran',
+    meta: 'Jimbaran, Kuta Selatan · SLF (MEP) · Badung',
+    color: 'bg-navy',
+    accentColor: 'text-white/40',
+    iconPaths: [
+      'M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z',
+    ],
+    challenge: 'Bangunan klinik membutuhkan pengkajian teknis komponen MEP yang komprehensif sebagai prasyarat SLF fasilitas kesehatan.',
+    result: 'Audit & penyusunan laporan teknis MEP (kelistrikan, plumbing, HVAC, proteksi kebakaran) sesuai standar SIMBG untuk klinik.',
+  },
+  {
+    id: 'realestat-badung',
+    label: 'Kawasan Realestat',
+    title: 'Kawasan Multi-Unit',
+    meta: 'Badung · PBG + SLF · Multi-Unit',
+    color: 'bg-charcoal',
+    accentColor: 'text-white/40',
+    iconPaths: [
+      'M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z',
+    ],
+    challenge: 'Kawasan realestat multi-unit membutuhkan pengurusan PBG dan SLF per unit secara paralel, dengan koordinasi PKKPR kawasan.',
+    result: 'Pengelolaan perizinan paralel lintas puluhan unit dalam satu kawasan — koordinasi terpusat untuk efisiensi waktu dan konsistensi dokumen.',
+  },
+];
+---
+
+<Base
+  title={pageTitle}
+  description={pageDesc}
+  path={pagePath}
+  jsonLd={breadcrumbSchema}
+>
+  <UrgencyBanner />
+  <Header currentPath="/id/studi-kasus/" />
+
+  <main id="main-content">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="bg-sand border-b border-ink/8">
+      <div class="container-content py-3">
+        <ol class="flex items-center gap-2 text-xs text-ink/50" role="list">
+          <li><a href="/id/" class="hover:text-navy transition-colors">Beranda</a></li>
+          <li aria-hidden="true" class="text-ink/30">/</li>
+          <li class="text-navy font-medium" aria-current="page">Studi Kasus</li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="section bg-navy text-white">
+      <div class="container-content max-w-3xl">
+        <h1 class="font-heading text-3xl md:text-4xl lg:text-5xl text-white leading-tight mb-6">
+          Studi Kasus — Proyek Perizinan JKK di Kabupaten Badung
+        </h1>
+        <p class="text-white/70 text-lg leading-relaxed max-w-2xl">
+          Sebagian dari 100+ proyek perizinan yang telah kami tangani sejak 2021 — vila, fasilitas olahraga,
+          klinik, kawasan realestat, dan lebih banyak lagi. Semua proyek disajikan anonim; foto proyek riil menyusul.
+        </p>
+      </div>
+    </section>
+
+    <!-- Grid studi kasus -->
+    <section class="section bg-sand">
+      <div class="container-content">
+        <div class="max-w-5xl mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {cases.map((c) => (
+              <article class="rounded-2xl overflow-hidden border border-ink/8 shadow-card bg-white flex flex-col">
+                <!-- Placeholder image: blok warna + ikon arsitektural SVG, bukan foto stock -->
+                <div
+                  class={`${c.color} aspect-[4/3] flex items-center justify-center relative`}
+                  role="img"
+                  aria-label={`Placeholder studi kasus: ${c.title}`}
+                >
+                  <!-- Ikon arsitektural SVG 1.5px stroke -->
+                  <svg
+                    aria-hidden="true"
+                    class="w-20 h-20 text-white/20"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                  >
+                    {c.iconPaths.map((d) => (
+                      <path stroke-linecap="round" stroke-linejoin="round" d={d} />
+                    ))}
+                  </svg>
+                  <!-- Label type -->
+                  <div class="absolute top-4 left-4">
+                    <span class="inline-block bg-white/15 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded-full">
+                      {c.label}
+                    </span>
+                  </div>
+                  <!-- Foto menyusul badge -->
+                  <div class="absolute bottom-4 right-4">
+                    <span class={`inline-block text-xs ${c.accentColor} italic`}>
+                      Foto proyek menyusul
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Konten -->
+                <div class="p-6 flex flex-col flex-1">
+                  <p class="text-xs text-ink/50 mb-1.5">{c.meta}</p>
+                  <h2 class="font-heading font-semibold text-navy text-base mb-4">{c.title}</h2>
+
+                  <div class="space-y-3 flex-1">
+                    <div>
+                      <p class="text-xs font-semibold text-ink/40 uppercase tracking-wider mb-1">Tantangan</p>
+                      <p class="text-sm text-ink/70 leading-relaxed">{c.challenge}</p>
+                    </div>
+                    <div>
+                      <p class="text-xs font-semibold text-clay uppercase tracking-wider mb-1">Hasil</p>
+                      <p class="text-sm text-ink/70 leading-relaxed">{c.result}</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <!-- Catatan foto & skala proyek -->
+          <div class="mt-10 bg-white rounded-2xl p-7 border border-ink/8 flex gap-5">
+            <div class="flex-shrink-0 mt-0.5">
+              <svg aria-hidden="true" class="w-5 h-5 text-ink/40" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-navy text-sm mb-1">Foto Proyek Menyusul</p>
+              <p class="text-ink/60 text-sm leading-relaxed">
+                Dokumentasi foto proyek riil sedang dalam proses pengumpulan dan izin publikasi dari klien.
+                Studi kasus lengkap dengan foto akan diperbarui secara bertahap. Sementara itu,
+                Anda dapat menghubungi kami via WhatsApp untuk referensi proyek spesifik yang relevan.
+              </p>
+            </div>
+          </div>
+
+          <!-- Skala operasional -->
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              { num: '100+', label: 'Proyek perizinan sejak 2021', sub: 'Vila, komersial, kawasan' },
+              { num: 'Badung', label: 'Fokus Kabupaten Badung', sub: 'Canggu · Seminyak · Jimbaran · dst' },
+              { num: 'IAI', label: 'Dipimpin arsitek berlisensi', sub: 'Pergub Bali 34/2023 compliant' },
+            ].map((stat) => (
+              <div class="bg-navy rounded-xl p-6 text-center text-white">
+                <p class="font-heading font-bold text-2xl text-white mb-1">{stat.num}</p>
+                <p class="font-semibold text-white/80 text-sm mb-1">{stat.label}</p>
+                <p class="text-white/45 text-xs">{stat.sub}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tipe proyek yang kami tangani -->
+    <section class="section bg-white">
+      <div class="container-content max-w-3xl">
+        <h2 class="font-heading text-display-md text-navy mb-3">
+          Tipe Proyek yang Kami Tangani
+        </h2>
+        <p class="text-ink/60 text-base mb-10">
+          Pengalaman lintas tipe bangunan & layanan di Kabupaten Badung.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {[
+            {
+              title: 'PBG + SLF Bangunan Existing (Retroaktif)',
+              desc: 'Porsi terbesar pekerjaan kami — bangunan sudah berdiri, diurus izinnya setelah jadi. Termasuk as-built drawing dan pengkajian teknis.',
+            },
+            {
+              title: 'Pengkajian Teknis Multi-Disiplin',
+              desc: 'Audit struktur, arsitektur, MEP (kelistrikan, plumbing, AC, APAR) untuk kelaikan SLF. Dokumen disusun oleh arsitek berlisensi.',
+            },
+            {
+              title: 'Pengurusan Kawasan Multi-Unit',
+              desc: 'Koordinasi perizinan paralel untuk cluster villa, townhouse, dan realestat dengan puluhan unit dalam satu kawasan.',
+            },
+            {
+              title: 'PKKPR & Kesesuaian Ruang',
+              desc: 'Pengurusan Persetujuan Kesesuaian Kegiatan Pemanfaatan Ruang — prasyarat PBG yang sering menjadi hambatan utama.',
+            },
+          ].map((item) => (
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 mt-0.5">
+                <div class="w-7 h-7 rounded-md bg-clay/10 flex items-center justify-center">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5 text-clay" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-heading font-semibold text-navy text-sm mb-1">{item.title}</h3>
+                <p class="text-ink/60 text-xs leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <CtaSection
+      headline="Ingin Tahu Apakah Bangunan Anda Bisa Diurus?"
+      subtext="Konsultasi pertama gratis. Ceritakan kondisi bangunan Anda — tipe, lokasi, dan status izin saat ini. Kami berikan gambaran jujur sejak awal."
+      ctaLabel="Konsultasi via WhatsApp"
+      ctaHref={waLink}
+      variant="navy"
+    />
+  </main>
+
+  <Footer />
+  <StickyWhatsApp />
+</Base>
+
+<script>
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var el = link as HTMLAnchorElement;
+      if (typeof (window as any).trackEvent === 'function') {
+        (window as any).trackEvent('whatsapp_click', {
+          button_id: el.dataset.track || 'wa-link',
+          page_location: window.location.pathname,
+        });
+      }
+    });
+  });
+</script>

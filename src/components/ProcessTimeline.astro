@@ -1,0 +1,46 @@
+---
+export interface Step {
+  num: string;
+  title: string;
+  desc: string;
+}
+
+export interface Props {
+  steps: Step[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="relative space-y-0" aria-label="Proses pengurusan SLF">
+  {steps.map((step, i) => (
+    <li class="relative flex gap-6 group">
+      <!-- Connector line -->
+      {i < steps.length - 1 && (
+        <div class="absolute left-6 top-12 bottom-0 w-px bg-ink/10" aria-hidden="true"></div>
+      )}
+
+      <!-- Step number circle -->
+      <div class="relative flex-shrink-0 flex items-start">
+        <div
+          class="w-12 h-12 rounded-full bg-navy text-white flex items-center justify-center
+                 font-heading font-semibold text-sm z-10 relative
+                 group-hover:bg-clay transition-colors duration-200"
+          aria-hidden="true"
+        >
+          {step.num}
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="pb-10 min-w-0">
+        <h3 class="font-heading font-semibold text-navy text-base md:text-lg mb-1.5 mt-2.5">
+          {step.title}
+        </h3>
+        <p class="text-ink/70 text-sm leading-relaxed">
+          {step.desc}
+        </p>
+      </div>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,283 @@
+---
+import Base from '../../layouts/Base.astro';
+import UrgencyBanner from '../../components/UrgencyBanner.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import StickyWhatsApp from '../../components/StickyWhatsApp.astro';
+
+const pageTitle = 'Vila Disegel Satpol PP? Fast-Track SLF Badung — JKK';
+const pageDesc  = 'Kena Pol PP Line atau terancam delisting OTA 1 Agustus 2026? Penanganan prioritas SLF/PBG existing di Badung. Hubungi WhatsApp sekarang.';
+const pagePath  = 'id/fast-track-penertiban/';
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://pbgslf.com/id/" },
+    { "@type": "ListItem", "position": 2, "name": "Fast-Track Penertiban", "item": "https://pbgslf.com/id/fast-track-penertiban/" }
+  ]
+};
+
+const waLink = 'https://wa.me/6281353873296?text=Darurat%20%E2%80%94%20bangunan%20saya%20kena%20penertiban%2Fsegel.%20Lokasi%3A%20';
+---
+
+<Base
+  title={pageTitle}
+  description={pageDesc}
+  path={pagePath}
+  jsonLd={breadcrumbSchema}
+>
+  <UrgencyBanner />
+  <Header currentPath="/id/fast-track-penertiban/" />
+
+  <main id="main-content">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="bg-sand border-b border-ink/8">
+      <div class="container-content py-3">
+        <ol class="flex items-center gap-2 text-xs text-ink/50" role="list">
+          <li><a href="/id/" class="hover:text-navy transition-colors">Beranda</a></li>
+          <li aria-hidden="true" class="text-ink/30">/</li>
+          <li class="text-navy font-medium" aria-current="page">Fast-Track Penertiban</li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Hero / H1 — verbatim PRD §4.3 -->
+    <section class="section bg-navy text-white">
+      <div class="container-content max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-urgent/20 text-urgent text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
+          <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+          </svg>
+          Penanganan Darurat
+        </div>
+
+        <h1 class="font-heading text-3xl md:text-4xl lg:text-5xl text-white leading-tight mb-6">
+          Vila atau Usaha Anda Kena Pol PP Line di Badung? Atau Terancam Delisting OTA?
+        </h1>
+
+        <!-- Pembuka verbatim PRD §4.3 -->
+        <p class="text-white/75 text-lg leading-relaxed mb-8 max-w-2xl">
+          Jangan panik — tapi jangan menunda.
+          <strong class="text-white">Sepanjang 2025, Satpol PP Badung menindak 194 bangunan tanpa PBG</strong>,
+          dengan <strong class="text-white">35 usaha dipasangi Pol PP Line.</strong>
+          Yang sudah melengkapi izin, segelnya dilepas —
+          <strong class="text-white">15 di antaranya sudah beroperasi kembali.</strong>
+          Artinya: <strong class="text-white">kepatuhan adalah jalan keluarnya, dan itu bisa diurus.</strong>
+          <span class="text-white/50 text-sm block mt-2">(Sumber: Kasatpol PP Badung I Gusti Agung Ketut Suryanegara, Detik Bali, Jan 2026)</span>
+        </p>
+
+        <!-- CTA utama — urgent -->
+        <a
+          href={waLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-urgent hover:bg-[#9b2f24] text-white font-bold text-base px-8 py-4 rounded-lg transition-colors shadow-lg"
+          data-track="fast-track-hero-cta"
+        >
+          <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp Darurat: 0813-5387-3296
+        </a>
+        <p class="text-white/40 text-xs mt-3">Respons dalam 1 hari kerja. Kirim foto surat/segel &amp; lokasi bangunan.</p>
+      </div>
+    </section>
+
+    <!-- Dua tekanan waktu — verbatim PRD §4.3 -->
+    <section class="section bg-sand">
+      <div class="container-content max-w-3xl">
+        <h2 class="font-heading text-display-md text-navy mb-3">
+          Dua Tekanan Waktu yang Nyata
+        </h2>
+        <p class="text-ink/60 text-base mb-10">
+          Situasi Anda mungkin melibatkan salah satu — atau keduanya — dari tekanan waktu ini.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Penertiban Satpol PP -->
+          <div class="bg-white rounded-2xl p-8 border border-urgent/20 ring-1 ring-urgent/10">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-lg bg-urgent/10 flex items-center justify-center flex-shrink-0">
+                <svg aria-hidden="true" class="w-5 h-5 text-urgent" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+              </div>
+              <h3 class="font-heading font-semibold text-navy text-lg">Penertiban Satpol PP</h3>
+            </div>
+            <p class="text-ink/70 text-sm leading-relaxed">
+              Pol PP Line berarti aktivitas dihentikan sampai Anda menunjukkan izin sah.
+              <strong class="text-navy">Setiap hari berhenti = kehilangan pendapatan.</strong>
+            </p>
+            <div class="mt-5 pt-5 border-t border-ink/8">
+              <p class="text-xs text-ink/50">Sumber: Kasatpol PP Badung I G.A.K. Suryanegara · Detik Bali, Jan 2026</p>
+            </div>
+          </div>
+
+          <!-- Deadline OTA -->
+          <div class="bg-white rounded-2xl p-8 border border-urgent/20 ring-1 ring-urgent/10">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-lg bg-urgent/10 flex items-center justify-center flex-shrink-0">
+                <svg aria-hidden="true" class="w-5 h-5 text-urgent" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                </svg>
+              </div>
+              <h3 class="font-heading font-semibold text-navy text-lg">Deadline OTA 1 Agustus 2026</h3>
+            </div>
+            <p class="text-ink/70 text-sm leading-relaxed">
+              Kementerian Pariwisata akan men-delist <strong class="text-navy">±1.600 akomodasi tak berizin</strong>
+              dari platform OTA (Airbnb, Booking, Agoda, dll.) mulai 1 Agustus 2026.
+              Tanpa izin yang sah, listing Anda bisa hilang di puncak musim.
+            </p>
+            <div class="mt-5 pt-5 border-t border-ink/8">
+              <p class="text-xs text-ink/50">Sumber: Menpar Widiyanti Putri Wardhana, konpers Jakarta · ANTARA, 26 Mei 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 langkah fast-track — verbatim PRD §4.3 -->
+    <section class="section bg-white">
+      <div class="container-content max-w-3xl">
+        <h2 class="font-heading text-display-md text-navy mb-3">
+          Apa yang Kami Lakukan dalam Mode Fast-Track
+        </h2>
+        <p class="text-ink/60 text-base mb-12">
+          Proses dipercepat — prioritas dari hari pertama.
+        </p>
+
+        <div class="space-y-6">
+          {[
+            {
+              num: '1',
+              title: 'Respons & Asesmen Darurat dalam 1 Hari Kerja via WhatsApp',
+              desc: 'Kirim foto surat peringatan/segel dan lokasi bangunan. Tim kami merespons dalam 1 hari kerja untuk asesmen awal kondisi darurat Anda.',
+              color: 'bg-urgent',
+            },
+            {
+              num: '2',
+              title: 'Pemetaan Cepat: Dokumen, Kekurangan, Jalur Tercepat',
+              desc: 'Kami identifikasi dokumen yang ada, kekurangan teknis, dan menentukan jalur tercepat menuju kepatuhan — berdasarkan kondisi bangunan dan status izin saat ini.',
+              color: 'bg-clay',
+            },
+            {
+              num: '3',
+              title: 'Percepatan As-Built + Pengkajian Teknis + Pengajuan SIMBG',
+              desc: 'Proses teknis dijalankan dengan koordinasi aktif ke dinas. As-built drawing, laporan pengkajian teknis, dan pengajuan SIMBG dilakukan secepat kondisi memungkinkan.',
+              color: 'bg-navy',
+            },
+            {
+              num: '4',
+              title: 'Update Status Berkala sampai Segel Dilepas / Izin Terbit',
+              desc: 'Kami berikan laporan status berkala via WhatsApp — Anda tidak perlu menebak posisi permohonan Anda di dinas.',
+              color: 'bg-success',
+            },
+          ].map((item) => (
+            <div class="flex gap-5 bg-sand rounded-xl p-6">
+              <div class="flex-shrink-0">
+                <div class={`w-10 h-10 rounded-full ${item.color} text-white flex items-center justify-center font-heading font-bold text-sm`}>
+                  {item.num}
+                </div>
+              </div>
+              <div>
+                <h3 class="font-heading font-semibold text-navy text-base mb-1.5">{item.title}</h3>
+                <p class="text-ink/65 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA dominan urgensi — verbatim PRD §4.3 -->
+    <section class="section bg-urgent text-white">
+      <div class="container-content max-w-2xl text-center">
+        <h2 class="font-heading text-display-md text-white mb-5">
+          Setiap Hari Penting.
+        </h2>
+        <p class="text-white/80 text-lg leading-relaxed mb-8">
+          Kirim foto surat/segel &amp; lokasi bangunan Anda sekarang.
+          Kami respons dalam 1 hari kerja dan mulai asesmen segera.
+        </p>
+        <a
+          href={waLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-3 bg-white text-urgent font-bold text-base px-9 py-5 rounded-lg hover:bg-sand transition-colors shadow-lg"
+          data-track="fast-track-cta-urgent"
+        >
+          <svg aria-hidden="true" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp Darurat: 0813-5387-3296
+        </a>
+        <p class="text-white/50 text-xs mt-4">Kirim foto surat/segel &amp; lokasi. Respons 1 hari kerja.</p>
+      </div>
+    </section>
+
+    <!-- Link ke layanan SLF -->
+    <section class="section-sm bg-sand">
+      <div class="container-content max-w-3xl">
+        <h2 class="font-heading text-xl text-navy mb-6">Layanan Terkait</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="/id/layanan/slf-bangunan-existing/" class="flex items-center gap-4 bg-white rounded-xl p-5 border border-ink/8 hover:border-navy/30 hover:shadow-card transition-all group">
+            <div class="w-10 h-10 rounded-lg bg-navy/10 flex items-center justify-center flex-shrink-0">
+              <svg aria-hidden="true" class="w-5 h-5 text-navy" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-heading font-semibold text-navy text-sm group-hover:text-clay transition-colors">SLF Bangunan Existing</p>
+              <p class="text-ink/55 text-xs mt-0.5">Proses lengkap — 5 langkah dari konsultasi hingga dokumen di tangan</p>
+            </div>
+          </a>
+          <a href="/id/harga/" class="flex items-center gap-4 bg-white rounded-xl p-5 border border-ink/8 hover:border-clay/40 hover:shadow-card transition-all group">
+            <div class="w-10 h-10 rounded-lg bg-clay/10 flex items-center justify-center flex-shrink-0">
+              <svg aria-hidden="true" class="w-5 h-5 text-clay" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-heading font-semibold text-navy text-sm group-hover:text-clay transition-colors">Estimasi Biaya SLF</p>
+              <p class="text-ink/55 text-xs mt-0.5">Transparan per m² — fee disampaikan di awal</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disclaimer kaki halaman — WAJIB per PRD §4.3 -->
+    <div class="bg-white border-t border-ink/8">
+      <div class="container-content py-6 max-w-3xl">
+        <p class="text-xs text-ink/40 leading-relaxed">
+          <strong class="text-ink/60">Catatan:</strong>
+          Durasi &amp; hasil bergantung pada kondisi bangunan, kelengkapan dokumen, kesesuaian zonasi,
+          dan kebijakan dinas. Kami menyampaikan penilaian jujur sejak konsultasi awal.
+          Fakta penindakan (194 bangunan, 35 usaha disegel, 15 dilepas) bersumber dari pernyataan
+          Kasatpol PP Badung I Gusti Agung Ketut Suryanegara (Detik Bali, Januari 2026).
+          Angka delisting OTA (±1.600, 1 Agustus 2026) bersumber dari Menpar Widiyanti Putri Wardhana
+          (ANTARA, 26 Mei 2026) — kebijakan dapat berubah, tinjau ulang sebelum mengutip.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+  <StickyWhatsApp />
+</Base>
+
+<script>
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var el = link as HTMLAnchorElement;
+      if (typeof (window as any).trackEvent === 'function') {
+        (window as any).trackEvent('whatsapp_click', {
+          button_id: el.dataset.track || 'wa-link',
+          page_location: window.location.pathname,
+        });
+      }
+    });
+  });
+</script>

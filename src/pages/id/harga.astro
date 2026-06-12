@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro';
+import UrgencyBanner from '../../components/UrgencyBanner.astro';
+import Header from '../../components/Header.astro';
+import EstimatorCalculator from '../../components/EstimatorCalculator.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import Footer from '../../components/Footer.astro';
+import StickyWhatsApp from '../../components/StickyWhatsApp.astro';
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://pbgslf.com/id/" },
+    { "@type": "ListItem", "position": 2, "name": "Estimasi Biaya", "item": "https://pbgslf.com/id/harga/" },
+  ],
+};
+---
+
+<Base
+  title="Estimasi Biaya SLF di Badung — Transparan per m² | JKK"
+  description="Estimasi biaya jasa SLF berbasis luas & fungsi bangunan. Gunakan kalkulator kami. Fee disampaikan di awal, tanpa biaya tersembunyi. Konsultasi gratis."
+  path="id/harga/"
+  jsonLd={breadcrumbSchema}
+>
+  <UrgencyBanner />
+  <Header currentPath="/id/harga/" />
+
+  <main id="main-content">
+
+    <!-- Page hero -->
+    <section class="section bg-navy text-white">
+      <div class="container-content max-w-3xl">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex items-center gap-2 text-xs text-white/40" role="list">
+            <li><a href="/id/" class="hover:text-white/70 transition-colors">Beranda</a></li>
+            <li aria-hidden="true"><span class="mx-1">/</span></li>
+            <li class="text-white/70" aria-current="page">Estimasi Biaya</li>
+          </ol>
+        </nav>
+
+        <h1 class="font-heading text-display-lg md:text-display-xl text-white mb-5 leading-tight">
+          Estimasi Biaya SLF di Badung —<br class="hidden md:block" />
+          Transparan, Tanpa Biaya Tersembunyi
+        </h1>
+        <p class="text-white/70 text-lg leading-relaxed max-w-2xl">
+          Tidak ada konsultan jujur yang memberi angka pasti tanpa melihat bangunan Anda.
+          Yang bisa kami janjikan: <strong class="text-white">fee disampaikan di awal</strong>,
+          dirinci antara jasa konsultan, pengujian teknis, dan retribusi resmi.
+        </p>
+      </div>
+    </section>
+
+    <!-- Pembuka jujur + poin edukasi -->
+    <section class="section bg-sand">
+      <div class="container-content max-w-3xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+
+          <!-- Poin 1: retribusi SLF Rp0 -->
+          <div class="bg-white rounded-2xl p-7 shadow-card border border-ink/8">
+            <div class="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center mb-5">
+              <svg aria-hidden="true" class="w-5 h-5 text-success" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h2 class="font-heading font-semibold text-navy text-base mb-3">
+              Retribusi SLF dari pemerintah umumnya Rp 0
+            </h2>
+            <p class="text-ink/70 text-sm leading-relaxed">
+              Terutama untuk perpanjangan tanpa perubahan fisik. Dasar hukum: UU 28/2002 jo.
+              PP 16/2021. Biaya yang Anda keluarkan sebagian besar adalah
+              <strong class="text-navy">jasa pengkaji teknis &amp; konsultan.</strong>
+            </p>
+          </div>
+
+          <!-- Poin 2: retribusi PBG ke daerah -->
+          <div class="bg-white rounded-2xl p-7 shadow-card border border-ink/8">
+            <div class="w-10 h-10 rounded-lg bg-clay/10 flex items-center justify-center mb-5">
+              <svg aria-hidden="true" class="w-5 h-5 text-clay" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
+              </svg>
+            </div>
+            <h2 class="font-heading font-semibold text-navy text-base mb-3">
+              Retribusi PBG dibayar langsung ke kas daerah
+            </h2>
+            <p class="text-ink/70 text-sm leading-relaxed">
+              Jika bangunan <strong>belum punya PBG/IMB</strong>, ada retribusi PBG sesuai
+              Perda Kabupaten Badung yang dibayar <strong class="text-navy">langsung ke kas daerah</strong>
+              — kami tidak menyentuhnya, demi transparansi penuh.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tabel kategori tarif -->
+        <div class="bg-white rounded-2xl shadow-card border border-ink/8 overflow-hidden mb-10">
+          <div class="px-7 py-5 border-b border-ink/8 bg-navy/3">
+            <h2 class="font-heading font-semibold text-navy text-lg">
+              Tarif Jasa Konsultan per Kategori Bangunan
+            </h2>
+            <p class="text-ink/60 text-xs mt-1">Estimasi mulai dari, per m² luas bangunan</p>
+          </div>
+          <div class="divide-y divide-ink/8">
+
+            <!-- Baris 1 -->
+            <div class="flex items-center justify-between px-7 py-5 gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-navy/8 flex items-center justify-center flex-shrink-0">
+                  <svg aria-hidden="true" class="w-4 h-4 text-navy" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-semibold text-navy text-sm">Rumah tinggal</p>
+                  <p class="text-ink/50 text-xs">Sederhana maupun tidak sederhana</p>
+                </div>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <p class="font-heading font-bold text-navy text-lg">Rp 200.000<span class="text-sm font-normal text-ink/50">/m²</span></p>
+              </div>
+            </div>
+
+            <!-- Baris 2 -->
+            <div class="flex items-center justify-between px-7 py-5 gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-clay/10 flex items-center justify-center flex-shrink-0">
+                  <svg aria-hidden="true" class="w-4 h-4 text-clay" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.375.375 0 01.375.375v1.875c0 .207.168.375.375.375H9.75a.375.375 0 00.375-.375V18.75a.375.375 0 01.375-.375h3.75a.375.375 0 01.375.375v1.875c0 .207.168.375.375.375h1.5a.375.375 0 00.375-.375V18a3 3 0 00-3-3h-3.75A2.625 2.625 0 006 17.625V21" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-semibold text-navy text-sm">Komersial sederhana</p>
+                  <p class="text-ink/50 text-xs">Vila usaha · ruko · restoran · klinik</p>
+                </div>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <p class="font-heading font-bold text-navy text-lg">Rp 250.000<span class="text-sm font-normal text-ink/50">/m²</span></p>
+              </div>
+            </div>
+
+            <!-- Baris 3 -->
+            <div class="flex items-center justify-between px-7 py-5 gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-urgent/8 flex items-center justify-center flex-shrink-0">
+                  <svg aria-hidden="true" class="w-4 h-4 text-urgent" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-semibold text-navy text-sm">Komersial kompleks</p>
+                  <p class="text-ink/50 text-xs">Hotel · kawasan multi-unit · fasilitas khusus</p>
+                </div>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <p class="font-heading font-bold text-navy text-lg">Rp 300.000<span class="text-sm font-normal text-ink/50">/m²</span></p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Disclaimer tabel -->
+          <div class="px-7 py-4 bg-sand/60 border-t border-ink/8 text-xs text-ink/55 leading-relaxed">
+            Tarif merupakan estimasi jasa konsultan <em>mulai dari</em> per m². Biaya riil bergantung pada
+            kompleksitas, kelengkapan dokumen, dan kondisi teknis. Penawaran resmi setelah cek dokumen &amp; survei.
+          </div>
+        </div>
+
+        <!-- Faktor yang mempengaruhi biaya -->
+        <div class="bg-white rounded-2xl p-7 shadow-card border border-ink/8 mb-10">
+          <h2 class="font-heading font-semibold text-navy text-base mb-5">
+            Faktor yang Mempengaruhi Biaya
+          </h2>
+          <ul class="space-y-3">
+            {[
+              { icon: 'M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z', label: 'Gambar kerja / IMB lama tidak ada → perlu as-built drawing dari nol' },
+              { icon: 'M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z', label: 'Audit struktur lanjutan (uji NDT) untuk bangunan tertentu' },
+              { icon: 'M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5', label: 'Perubahan fungsi bangunan (mis. hunian → komersial)' },
+              { icon: 'M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z', label: 'Kompleksitas MEP (sistem mekanikal, elektrikal, plambing)' },
+            ].map(({ icon, label }) => (
+              <li class="flex items-start gap-3">
+                <svg aria-hidden="true" class="w-4 h-4 text-clay flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d={icon} />
+                </svg>
+                <span class="text-ink/70 text-sm leading-relaxed">{label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Kalkulator -->
+        <div id="kalkulator">
+          <EstimatorCalculator />
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <CtaSection
+      headline="Minta Penawaran Resmi — Gratis, Tanpa Komitmen"
+      subtext="Ceritakan kondisi bangunan Anda. Kami beri estimasi spesifik & transparan setelah cek dokumen & survei singkat."
+      ctaLabel="Minta Penawaran Resmi via WhatsApp"
+      ctaHref="https://wa.me/6281353873296?text=Halo%20JKK%2C%20saya%20ingin%20mendapatkan%20penawaran%20resmi%20biaya%20SLF.%20Luas%20bangunan%3A%20%5B...%5D%20m%C2%B2%2C%20fungsi%3A%20%5B...%5D."
+      variant="navy"
+    />
+  </main>
+
+  <Footer />
+  <StickyWhatsApp />
+</Base>
+
+<script>
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var el = link as HTMLAnchorElement;
+      var buttonId = el.dataset.track || 'wa-harga';
+      if (typeof (window as any).trackEvent === 'function') {
+        (window as any).trackEvent('whatsapp_click', {
+          button_id: buttonId,
+          page_location: window.location.pathname,
+        });
+      }
+    });
+  });
+</script>

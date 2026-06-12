@@ -1,0 +1,234 @@
+---
+// EstimatorCalculator — island JS vanilla, zero dependencies
+// Tarif resmi per kategori — sumber tunggal: nilai di bawah.
+// Ubah tarif HANYA atas persetujuan pemilik (CV Jiwa Karya Konsultan).
+---
+
+<div
+  id="estimator"
+  class="bg-white rounded-2xl shadow-card border border-ink/10 p-7 md:p-10"
+  aria-label="Kalkulator estimasi biaya SLF"
+>
+  <h2 class="font-heading font-semibold text-navy text-xl md:text-2xl mb-2">
+    Kalkulator Estimasi Biaya
+  </h2>
+  <p class="text-ink/60 text-sm mb-8 leading-relaxed">
+    Masukkan luas bangunan dan pilih fungsi untuk mendapat perkiraan biaya jasa konsultan.
+    Angka ini <strong>indikatif</strong> — penawaran resmi disampaikan setelah kami memeriksa dokumen & kondisi bangunan.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+
+    <!-- Input luas -->
+    <div>
+      <label for="calc-luas" class="block text-sm font-semibold text-navy mb-2">
+        Luas Bangunan (m²)
+      </label>
+      <div class="relative">
+        <input
+          id="calc-luas"
+          type="number"
+          min="10"
+          max="99999"
+          placeholder="mis. 200"
+          inputmode="numeric"
+          class="w-full border border-ink/20 rounded-xl px-4 py-3 text-ink text-sm
+                 focus:outline-none focus:ring-2 focus:ring-clay focus:border-clay
+                 placeholder:text-ink/30 transition-colors"
+          aria-describedby="calc-luas-hint"
+        />
+        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-ink/40 text-sm pointer-events-none">m²</span>
+      </div>
+      <p id="calc-luas-hint" class="mt-1.5 text-xs text-ink/50">Total luas lantai bangunan</p>
+    </div>
+
+    <!-- Select fungsi -->
+    <div>
+      <label for="calc-fungsi" class="block text-sm font-semibold text-navy mb-2">
+        Fungsi Bangunan
+      </label>
+      <select
+        id="calc-fungsi"
+        class="w-full border border-ink/20 rounded-xl px-4 py-3 text-ink text-sm bg-white
+               focus:outline-none focus:ring-2 focus:ring-clay focus:border-clay
+               appearance-none transition-colors cursor-pointer"
+        aria-describedby="calc-fungsi-hint"
+      >
+        <option value="">— Pilih kategori —</option>
+        <option value="hunian">Rumah tinggal (sederhana / tidak sederhana)</option>
+        <option value="komersial_sederhana">Komersial sederhana (vila usaha / ruko / resto)</option>
+        <option value="komersial_kompleks">Komersial kompleks (hotel / multi-unit / fasilitas khusus)</option>
+      </select>
+      <p id="calc-fungsi-hint" class="mt-1.5 text-xs text-ink/50">Pilih yang paling mendekati kondisi bangunan Anda</p>
+    </div>
+  </div>
+
+  <!-- Tombol hitung -->
+  <button
+    id="calc-submit"
+    type="button"
+    class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-navy hover:bg-charcoal
+           text-white font-semibold text-sm px-8 py-3.5 rounded-xl transition-colors duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed"
+  >
+    <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75l-2.489-2.489m0 0a3.375 3.375 0 10-4.773-4.773 3.375 3.375 0 004.774 4.774zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    Hitung Estimasi
+  </button>
+
+  <!-- Hasil -->
+  <div id="calc-result" class="hidden mt-8" aria-live="polite" role="region" aria-label="Hasil estimasi">
+    <div class="border-t border-ink/10 pt-6">
+
+      <!-- Rentang estimasi -->
+      <div class="bg-sand rounded-xl p-6 mb-5">
+        <p class="text-xs font-semibold text-ink/50 uppercase tracking-wider mb-1.5">Estimasi jasa konsultan</p>
+        <p id="result-label" class="font-heading font-bold text-navy text-2xl md:text-3xl mb-1"></p>
+        <p id="result-tarif" class="text-sm text-ink/60"></p>
+      </div>
+
+      <!-- Poin edukasi retribusi -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+        <div class="flex items-start gap-3 bg-success/5 border border-success/20 rounded-xl p-4">
+          <svg aria-hidden="true" class="w-4 h-4 text-success flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div>
+            <p class="text-xs font-semibold text-navy mb-1">Retribusi SLF pemerintah</p>
+            <p class="text-xs text-ink/70 leading-relaxed">Umumnya <strong>Rp 0</strong> — terutama perpanjangan tanpa perubahan fisik (dasar: UU 28/2002 jo. PP 16/2021).</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 bg-clay/5 border border-clay/20 rounded-xl p-4">
+          <svg aria-hidden="true" class="w-4 h-4 text-clay flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+          </svg>
+          <div>
+            <p class="text-xs font-semibold text-navy mb-1">Retribusi PBG (jika belum punya)</p>
+            <p class="text-xs text-ink/70 leading-relaxed">Dibayar langsung ke <strong>kas daerah Badung</strong> sesuai Perda — tidak lewat kami.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="bg-ink/4 rounded-xl p-4 mb-6 text-xs text-ink/60 leading-relaxed">
+        <strong class="text-navy">Catatan penting:</strong> Angka di atas adalah <em>perkiraan jasa konsultan mulai dari</em>,
+        berdasarkan luas dan fungsi bangunan. Biaya riil bergantung pada
+        kompleksitas struktur, kelengkapan dokumen (gambar/IMB lama),
+        kebutuhan redrawing as-built, dan kondisi teknis lapangan.
+        Penawaran resmi diberikan setelah cek dokumen &amp; survei.
+      </div>
+
+      <!-- CTA WA prefill -->
+      <a
+        id="calc-wa-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary w-full justify-center text-base py-4"
+        data-track="calculator_cta"
+      >
+        <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Minta Penawaran Resmi via WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- Error state -->
+  <div id="calc-error" class="hidden mt-4 text-sm text-urgent font-medium" role="alert"></div>
+</div>
+
+<script>
+  (function () {
+    // Tarif resmi (Rp/m²)
+    var RATES = {
+      hunian:              200000,
+      komersial_sederhana: 250000,
+      komersial_kompleks:  300000,
+    };
+
+    var LABELS = {
+      hunian:              'Rumah tinggal',
+      komersial_sederhana: 'Komersial sederhana (vila usaha / ruko / resto)',
+      komersial_kompleks:  'Komersial kompleks (hotel / multi-unit / fasilitas khusus)',
+    };
+
+    function formatRp(n: number) {
+      return 'Rp ' + n.toLocaleString('id-ID');
+    }
+
+    var luasEl   = document.getElementById('calc-luas') as HTMLInputElement;
+    var fungsiEl = document.getElementById('calc-fungsi') as HTMLSelectElement;
+    var btnEl    = document.getElementById('calc-submit') as HTMLButtonElement;
+    var resultEl = document.getElementById('calc-result') as HTMLElement;
+    var labelEl  = document.getElementById('result-label') as HTMLElement;
+    var tarifEl  = document.getElementById('result-tarif') as HTMLElement;
+    var waEl     = document.getElementById('calc-wa-link') as HTMLAnchorElement;
+    var errorEl  = document.getElementById('calc-error') as HTMLElement;
+
+    if (!luasEl || !fungsiEl || !btnEl || !resultEl) return;
+
+    btnEl.addEventListener('click', function () {
+      errorEl.classList.add('hidden');
+      errorEl.textContent = '';
+
+      var luas   = parseFloat(luasEl.value);
+      var fungsi = fungsiEl.value as keyof typeof RATES;
+
+      if (!luas || luas < 10) {
+        errorEl.textContent = 'Masukkan luas bangunan minimal 10 m².';
+        errorEl.classList.remove('hidden');
+        luasEl.focus();
+        return;
+      }
+      if (!fungsi || !(fungsi in RATES)) {
+        errorEl.textContent = 'Pilih fungsi bangunan terlebih dahulu.';
+        errorEl.classList.remove('hidden');
+        fungsiEl.focus();
+        return;
+      }
+
+      var tarif   = RATES[fungsi];
+      var estimasi = luas * tarif;
+
+      labelEl.textContent = 'Mulai dari ' + formatRp(estimasi);
+      tarifEl.textContent  = 'Tarif ' + formatRp(tarif) + '/m² × ' + luas + ' m² (estimasi indikatif)';
+
+      // Build WA prefill message
+      var fungsiLabel = (LABELS as Record<string, string>)[fungsi] || fungsi;
+      var msg = 'Halo JKK, saya ingin konsultasi dan penawaran resmi untuk bangunan saya.\n\n'
+              + 'Luas bangunan: ' + luas + ' m²\n'
+              + 'Fungsi: ' + fungsiLabel + '\n\n'
+              + 'Mohon informasi lebih lanjut. Terima kasih.';
+      waEl.href = 'https://wa.me/6281353873296?text=' + encodeURIComponent(msg);
+
+      resultEl.classList.remove('hidden');
+
+      // Track event
+      if (typeof (window as any).trackEvent === 'function') {
+        (window as any).trackEvent('calculator_use', {
+          luas: luas,
+          fungsi: fungsi,
+          estimasi: estimasi,
+          page_location: window.location.pathname,
+        });
+      }
+
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // Track CTA click
+    if (waEl) {
+      waEl.addEventListener('click', function () {
+        if (typeof (window as any).trackEvent === 'function') {
+          (window as any).trackEvent('whatsapp_click', {
+            button_id: 'calculator_cta',
+            page_location: window.location.pathname,
+          });
+        }
+      });
+    }
+  })();
+</script>

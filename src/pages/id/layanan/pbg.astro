@@ -1,0 +1,304 @@
+---
+import Base from '../../../layouts/Base.astro';
+import UrgencyBanner from '../../../components/UrgencyBanner.astro';
+import Header from '../../../components/Header.astro';
+import CtaSection from '../../../components/CtaSection.astro';
+import Footer from '../../../components/Footer.astro';
+import StickyWhatsApp from '../../../components/StickyWhatsApp.astro';
+
+const pageTitle = 'Jasa PBG Badung — Persetujuan Bangunan Gedung (PP 16/2021)';
+const pageDesc  = 'Urus PBG baru maupun PBG bangunan eksisting (pemutihan) di Badung. Cek zonasi, gambar teknis, sidang TPA via SIMBG. Dipimpin arsitek berlisensi IAI.';
+const pagePath  = 'id/layanan/pbg/';
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://pbgslf.com/id/" },
+    { "@type": "ListItem", "position": 2, "name": "Layanan", "item": "https://pbgslf.com/id/layanan/" },
+    { "@type": "ListItem", "position": 3, "name": "PBG", "item": "https://pbgslf.com/id/layanan/pbg/" }
+  ]
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Pengurusan Persetujuan Bangunan Gedung (PBG)",
+  "name": "Jasa PBG — Persetujuan Bangunan Gedung di Badung",
+  "provider": { "@type": "ProfessionalService", "name": "Jiwa Karya Konsultan" },
+  "areaServed": { "@type": "AdministrativeArea", "name": "Kabupaten Badung" },
+  "description": "Pengurusan PBG baru dan PBG bangunan eksisting (pemutihan) di Kabupaten Badung. Cek zonasi RDTR, penyusunan dokumen teknis, sidang Tim Profesi Ahli via SIMBG. Dipimpin arsitek berlisensi IAI."
+};
+
+const waLink = 'https://wa.me/6281353873296?text=Halo%20JKK%2C%20saya%20ingin%20konsultasi%20PBG%20untuk%20bangunan%20saya.%20Lokasi%3A%20';
+
+// PBG types
+const pbgTypes = [
+  {
+    badge: 'Bangunan Baru',
+    title: 'PBG untuk Bangunan Baru',
+    desc: 'PBG yang diajukan sebelum konstruksi dimulai. Kami bantu mulai dari cek kelayakan zonasi RDTR, penyusunan gambar rencana teknis, hingga proses sidang Tim Profesi Ahli (TPA) via SIMBG.',
+    items: ['Cek zonasi & PKKPR', 'Gambar rencana arsitektur, struktur, MEP', 'Perhitungan teknis & spesifikasi', 'Pengajuan & sidang TPA via SIMBG'],
+    color: 'bg-navy/5 border-navy/20',
+    badgeColor: 'bg-navy/10 text-navy',
+  },
+  {
+    badge: 'Bangunan Existing / Pemutihan',
+    title: 'PBG Bangunan Eksisting (Pemutihan)',
+    desc: 'Untuk bangunan yang sudah berdiri tanpa IMB/PBG, atau yang sudah berubah signifikan dari gambar asal. Jalur "pemutihan" ini diproses bersamaan dengan SLF melalui SIMBG.',
+    items: ['As-built drawing kondisi nyata', 'Pengkajian teknis kelaikan bangunan', 'Pengajuan PBG + SLF sekaligus', 'Sidang SIMBG hingga dokumen terbit'],
+    color: 'bg-clay/5 border-clay/20',
+    badgeColor: 'bg-clay/10 text-clay',
+  },
+];
+---
+
+<Base
+  title={pageTitle}
+  description={pageDesc}
+  path={pagePath}
+  jsonLd={[serviceSchema, breadcrumbSchema]}
+>
+  <UrgencyBanner />
+  <Header currentPath="/id/layanan/pbg/" />
+
+  <main id="main-content">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="bg-sand border-b border-ink/8">
+      <div class="container-content py-3">
+        <ol class="flex items-center gap-2 text-xs text-ink/50" role="list">
+          <li><a href="/id/" class="hover:text-navy transition-colors">Beranda</a></li>
+          <li aria-hidden="true" class="text-ink/30">/</li>
+          <li><a href="/id/layanan/" class="hover:text-navy transition-colors">Layanan</a></li>
+          <li aria-hidden="true" class="text-ink/30">/</li>
+          <li class="text-navy font-medium" aria-current="page">PBG</li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Hero / H1 -->
+    <section class="section bg-navy text-white">
+      <div class="container-content max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-white/10 text-white/80 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
+          <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+          </svg>
+          Layanan PBG
+        </div>
+
+        <h1 class="font-heading text-3xl md:text-4xl lg:text-5xl text-white leading-tight mb-6">
+          Jasa PBG di Badung — Persetujuan Bangunan Gedung Baru &amp; Eksisting
+        </h1>
+
+        <p class="text-white/75 text-lg leading-relaxed mb-8 max-w-2xl">
+          PBG (Persetujuan Bangunan Gedung) menggantikan IMB sejak PP 16/2021 berlaku.
+          Kami mengurus PBG untuk bangunan baru maupun bangunan yang sudah berdiri — termasuk
+          jalur pemutihan untuk bangunan tanpa izin yang sudah beroperasi.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary text-base px-7 py-4"
+            data-track="pbg-hero-cta"
+          >
+            <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Konsultasi PBG via WA — Gratis
+          </a>
+          <a href="/id/layanan/slf-bangunan-existing/" class="btn-secondary text-base px-7 py-4">
+            Urus PBG + SLF Sekaligus
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apa itu PBG -->
+    <section class="section bg-sand">
+      <div class="container-content max-w-3xl">
+        <h2 class="font-heading text-display-md text-navy mb-3">
+          Apa Itu PBG dan Mengapa Penting?
+        </h2>
+        <div class="prose prose-base text-ink/70 max-w-none space-y-5">
+          <p class="leading-relaxed">
+            <strong class="text-navy">PBG (Persetujuan Bangunan Gedung)</strong> adalah izin yang diberikan
+            kepada pemilik bangunan untuk mendirikan, mengubah, memperluas, mengurangi, atau merawat bangunan gedung.
+            PBG menggantikan <strong class="text-navy">IMB (Izin Mendirikan Bangunan)</strong> yang dihapus
+            melalui PP 16/2021 sebagai turunan UU Cipta Kerja.
+          </p>
+          <p class="leading-relaxed">
+            Perbedaan penting: PBG bersifat <em>persetujuan teknis berbasis standar</em>, bukan izin diskresi.
+            Selama bangunan memenuhi standar teknis dan kesesuaian ruang, PBG harus diterbitkan.
+          </p>
+          <p class="leading-relaxed">
+            Tanpa PBG, bangunan tidak dapat memperoleh <strong class="text-navy">SLF (Sertifikat Laik Fungsi)</strong>,
+            dan tanpa SLF, bangunan tidak boleh dimanfaatkan secara legal — baik untuk hunian, usaha, maupun
+            disewakan melalui OTA.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 tipe PBG -->
+    <section class="section bg-white">
+      <div class="container-content max-w-4xl">
+        <h2 class="font-heading text-display-md text-navy mb-3">
+          Dua Jalur PBG yang Kami Tangani
+        </h2>
+        <p class="text-ink/60 text-base mb-12">
+          Pilih jalur yang sesuai kondisi bangunan Anda.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {pbgTypes.map((type) => (
+            <div class={`rounded-2xl p-8 border ${type.color}`}>
+              <span class={`inline-block text-xs font-semibold px-3 py-1 rounded-full mb-5 ${type.badgeColor}`}>
+                {type.badge}
+              </span>
+              <h3 class="font-heading font-semibold text-navy text-xl mb-3">{type.title}</h3>
+              <p class="text-ink/65 text-sm leading-relaxed mb-6">{type.desc}</p>
+              <ul class="space-y-2.5">
+                {type.items.map((item) => (
+                  <li class="flex items-start gap-3 text-sm text-ink/70">
+                    <svg aria-hidden="true" class="w-4 h-4 text-clay flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Proses PBG via SIMBG -->
+    <section class="section bg-sand">
+      <div class="container-content max-w-3xl">
+        <h2 class="font-heading text-display-md text-navy mb-3">
+          Proses PBG via SIMBG
+        </h2>
+        <p class="text-ink/60 text-base mb-10">
+          Semua pengajuan PBG dilakukan melalui platform SIMBG (Sistem Informasi Manajemen Bangunan Gedung)
+          milik Kementerian PUPR.
+        </p>
+
+        <div class="space-y-5">
+          {[
+            {
+              step: '01',
+              title: 'Cek Zonasi & Kesesuaian Ruang (PKKPR)',
+              desc: 'Sebelum pengajuan PBG, lahan harus memiliki kesesuaian tata ruang. Kami bantu cek RDTR Kabupaten Badung dan, jika perlu, mengurus PKKPR terlebih dahulu.',
+            },
+            {
+              step: '02',
+              title: 'Penyusunan Dokumen Teknis',
+              desc: 'Gambar rencana (atau as-built untuk existing), perhitungan struktur, spesifikasi MEP, dan dokumen teknis lainnya disusun dan ditandatangani arsitek berlisensi IAI.',
+            },
+            {
+              step: '03',
+              title: 'Pengajuan via SIMBG',
+              desc: 'Dokumen disubmit ke SIMBG. Sistem akan menjalankan pengecekan otomatis sebelum masuk ke tahap sidang Tim Profesi Ahli (TPA).',
+            },
+            {
+              step: '04',
+              title: 'Sidang Tim Profesi Ahli (TPA)',
+              desc: 'Tahap konsultasi teknis dengan TPA: maksimal 5 kali pertemuan dalam 28 hari kerja (PP 16/2021 Pasal 254 ayat 8). JKK hadir dan mewakili Anda di setiap sidang.',
+            },
+            {
+              step: '05',
+              title: 'PBG Terbit & Retribusi',
+              desc: 'Setelah TPA menyetujui, PBG diterbitkan. Retribusi PBG dibayar langsung ke kas daerah sesuai Perda Kabupaten Badung — kami tidak menyentuh dana retribusi demi transparansi.',
+            },
+          ].map((item) => (
+            <div class="flex gap-5 bg-white rounded-xl p-6 border border-ink/8 shadow-card">
+              <div class="flex-shrink-0">
+                <div class="w-10 h-10 rounded-full bg-navy text-white flex items-center justify-center font-heading font-semibold text-sm">
+                  {item.step}
+                </div>
+              </div>
+              <div>
+                <h3 class="font-heading font-semibold text-navy text-base mb-1.5">{item.title}</h3>
+                <p class="text-ink/65 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Timeline disclaimer -->
+        <div class="mt-8 bg-navy/5 border border-navy/15 rounded-xl p-5 flex gap-4">
+          <div class="flex-shrink-0 mt-0.5">
+            <svg aria-hidden="true" class="w-5 h-5 text-navy" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-navy font-semibold text-sm mb-1">Catatan tentang Durasi Proses PBG</p>
+            <p class="text-ink/65 text-xs leading-relaxed">
+              PP 16/2021 Pasal 254 ayat (8) menetapkan fase konsultasi teknis maksimal 5 pertemuan dalam 28 hari kerja.
+              Total durasi realistis hingga PBG terbit — termasuk persiapan dokumen, antrean SIMBG, dan jadwal TPA —
+              dapat lebih panjang, tergantung kelengkapan dokumen dan kondisi lapangan.
+              Kami selalu menyampaikan estimasi waktu realistis di awal konsultasi, bukan angka yang menyesatkan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PBG + SLF bundel -->
+    <section class="section bg-white">
+      <div class="container-content max-w-3xl">
+        <div class="bg-navy rounded-2xl p-8 md:p-10 text-white">
+          <h2 class="font-heading text-xl md:text-2xl text-white mb-4">
+            Untuk Bangunan Existing: Urus PBG &amp; SLF Sekaligus
+          </h2>
+          <p class="text-white/70 text-base leading-relaxed mb-6">
+            Bangunan yang sudah berdiri tanpa PBG/IMB dapat mengajukan PBG dan SLF secara bersamaan
+            melalui SIMBG — efisiensi waktu dan biaya. Ini jalur yang kami rekomendasikan untuk
+            pemilik vila dan bangunan komersial existing di Badung.
+          </p>
+          <a
+            href="/id/layanan/slf-bangunan-existing/"
+            class="inline-flex items-center gap-2 bg-clay text-white font-semibold text-sm px-5 py-3 rounded-lg hover:bg-[#a85e2e] transition-colors"
+          >
+            Lihat Proses Lengkap SLF Bangunan Existing
+            <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <CtaSection
+      headline="Konsultasi PBG Gratis — Kami Periksa Kelayakan Zonasi Terlebih Dahulu"
+      subtext="Sampaikan lokasi dan kondisi bangunan Anda. Kami mulai dengan cek zonasi RDTR Badung — gratis, sebelum ada komitmen biaya apapun."
+      ctaLabel="Konsultasi PBG via WhatsApp"
+      ctaHref={waLink}
+      variant="navy"
+    />
+  </main>
+
+  <Footer />
+  <StickyWhatsApp />
+</Base>
+
+<script>
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var el = link as HTMLAnchorElement;
+      if (typeof (window as any).trackEvent === 'function') {
+        (window as any).trackEvent('whatsapp_click', {
+          button_id: el.dataset.track || 'wa-link',
+          page_location: window.location.pathname,
+        });
+      }
+    });
+  });
+</script>

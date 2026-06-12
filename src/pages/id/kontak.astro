@@ -1,0 +1,427 @@
+---
+import Base from '../../layouts/Base.astro';
+import UrgencyBanner from '../../components/UrgencyBanner.astro';
+import Header from '../../components/Header.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import Footer from '../../components/Footer.astro';
+import StickyWhatsApp from '../../components/StickyWhatsApp.astro';
+import { faqItems } from '../../data/faq';
+
+// FAQPage schema — 12 Q&A penuh dari src/data/faq.ts
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqItems.map((item) => ({
+    "@type": "Question",
+    "name": item.q,
+    "acceptedAnswer": { "@type": "Answer", "text": item.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://pbgslf.com/id/" },
+    { "@type": "ListItem", "position": 2, "name": "Kontak", "item": "https://pbgslf.com/id/kontak/" },
+  ],
+};
+
+// Prefill WA form kontak
+const waBaseUrl = 'https://wa.me/6281353873296';
+---
+
+<Base
+  title="Kontak JKK — Konsultan SLF Badung | WhatsApp & Kantor Canggu"
+  description="Konsultasi gratis SLF/PBG via WhatsApp. Kantor: Jl. Pantai Batu Bolong No. 1B, Canggu, Badung. Respons dalam 1 hari kerja."
+  path="id/kontak/"
+  jsonLd={[faqSchema, breadcrumbSchema]}
+>
+  <UrgencyBanner />
+  <Header currentPath="/id/kontak/" />
+
+  <main id="main-content">
+
+    <!-- Page hero -->
+    <section class="section bg-navy text-white">
+      <div class="container-content max-w-3xl">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex items-center gap-2 text-xs text-white/40" role="list">
+            <li><a href="/id/" class="hover:text-white/70 transition-colors">Beranda</a></li>
+            <li aria-hidden="true"><span class="mx-1">/</span></li>
+            <li class="text-white/70" aria-current="page">Kontak</li>
+          </ol>
+        </nav>
+
+        <h1 class="font-heading text-display-lg md:text-display-xl text-white mb-5 leading-tight">
+          Hubungi Kami — Konsultasi<br class="hidden md:block" />
+          Gratis via WhatsApp
+        </h1>
+        <p class="text-white/70 text-lg leading-relaxed max-w-2xl">
+          Respons WhatsApp pada jam kerja (WITA).
+          Konsultasi pertama untuk cek kelayakan SLF/PBG sepenuhnya gratis.
+        </p>
+      </div>
+    </section>
+
+    <!-- Kontak utama + form -->
+    <section class="section bg-sand">
+      <div class="container-content">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
+
+          <!-- Kolom kiri: info kontak -->
+          <div class="space-y-6">
+
+            <!-- CTA WA besar -->
+            <div class="bg-navy rounded-2xl p-7 md:p-10 text-white">
+              <h2 class="font-heading font-semibold text-white text-xl mb-3">
+                WhatsApp — Cara Paling Cepat
+              </h2>
+              <p class="text-white/70 text-sm leading-relaxed mb-6">
+                Kirim kondisi bangunan Anda — zona, luas, fungsi, dan status izin saat ini.
+                Kami respons dalam 1 hari kerja.
+              </p>
+              <a
+                href={`${waBaseUrl}?text=Halo%20JKK%2C%20saya%20ingin%20konsultasi%20gratis%20SLF%2FPBG.%20Kondisi%20bangunan%20saya%3A%20%5Blokasi%2Fzona%5D%2C%20luas%20%5B...%5D%20m%C2%B2%2C%20fungsi%20%5B...%5D.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1eb857]
+                       text-white font-bold text-base px-7 py-4 rounded-xl transition-colors w-full justify-center"
+                data-track="kontak-wa-primary"
+              >
+                <svg aria-hidden="true" class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                Chat WhatsApp: 0813-5387-3296
+              </a>
+              <p class="text-white/40 text-xs mt-3 text-center">
+                Tanpa biaya tersembunyi. Fee disampaikan di awal.
+              </p>
+            </div>
+
+            <!-- NAP + Alamat -->
+            <div class="bg-white rounded-2xl shadow-card border border-ink/8 p-7">
+              <h2 class="font-heading font-semibold text-navy text-base mb-5">Kantor & Alamat</h2>
+              <address class="not-italic space-y-4">
+                <!-- Alamat -->
+                <div class="flex items-start gap-3">
+                  <svg aria-hidden="true" class="w-5 h-5 text-clay flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                  <div>
+                    <p class="text-navy font-semibold text-sm mb-0.5">Jiwa Karya Konsultan</p>
+                    <p class="text-ink/70 text-sm leading-relaxed">
+                      Jl. Pantai Batu Bolong No. 1B<br />
+                      Canggu, Kuta Utara<br />
+                      Badung, Bali 80361
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Tombol Google Maps (bukan iframe) -->
+                <a
+                  href="https://maps.app.goo.gl/cxLQG4BP2KMtjyJk6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-2.5 w-full border border-clay/30 hover:border-clay
+                         rounded-xl px-4 py-3 text-sm font-semibold text-clay
+                         hover:bg-clay/5 transition-colors group"
+                  data-track="maps-link"
+                >
+                  <svg aria-hidden="true" class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+                  </svg>
+                  Lihat di Google Maps
+                  <svg aria-hidden="true" class="w-3 h-3 ml-auto opacity-50 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+
+                <!-- WhatsApp -->
+                <div class="flex items-center gap-3">
+                  <svg aria-hidden="true" class="w-5 h-5 text-clay flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                  </svg>
+                  <a href={`${waBaseUrl}`} target="_blank" rel="noopener noreferrer" class="text-sm text-navy hover:text-clay transition-colors font-medium">
+                    0813-5387-3296
+                  </a>
+                </div>
+
+                <!-- Instagram -->
+                <div class="flex items-center gap-3">
+                  <svg aria-hidden="true" class="w-5 h-5 text-clay flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                  <a href="https://www.instagram.com/pbgslf_bali" target="_blank" rel="noopener noreferrer" class="text-sm text-navy hover:text-clay transition-colors font-medium">
+                    @pbgslf_bali
+                  </a>
+                </div>
+              </address>
+            </div>
+          </div>
+
+          <!-- Kolom kanan: form kontak client-side → WA -->
+          <div class="bg-white rounded-2xl shadow-card border border-ink/8 p-7 md:p-10" id="form-kontak">
+            <h2 class="font-heading font-semibold text-navy text-xl mb-2">Kirim Detail Bangunan</h2>
+            <p class="text-ink/60 text-sm mb-6 leading-relaxed">
+              Isi form di bawah — saat dikirim, pesan akan terbuka otomatis di WhatsApp Anda.
+            </p>
+
+            <!-- Honeypot anti-spam (hidden) -->
+            <form id="contact-form" novalidate autocomplete="on" aria-label="Form kontak bangunan">
+              <div class="hidden" aria-hidden="true">
+                <label for="hp-field">Jangan isi kolom ini</label>
+                <input type="text" id="hp-field" name="hp_field" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="space-y-5">
+
+                <!-- Nama -->
+                <div>
+                  <label for="form-nama" class="block text-sm font-semibold text-navy mb-1.5">
+                    Nama <span class="text-urgent" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="form-nama"
+                    name="nama"
+                    required
+                    autocomplete="name"
+                    placeholder="Nama Anda"
+                    class="w-full border border-ink/20 rounded-xl px-4 py-3 text-ink text-sm
+                           focus:outline-none focus:ring-2 focus:ring-clay focus:border-clay
+                           placeholder:text-ink/30 transition-colors"
+                  />
+                </div>
+
+                <!-- No WA -->
+                <div>
+                  <label for="form-wa" class="block text-sm font-semibold text-navy mb-1.5">
+                    Nomor WhatsApp <span class="text-urgent" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="form-wa"
+                    name="wa"
+                    required
+                    autocomplete="tel"
+                    placeholder="mis. 081234567890"
+                    inputmode="tel"
+                    class="w-full border border-ink/20 rounded-xl px-4 py-3 text-ink text-sm
+                           focus:outline-none focus:ring-2 focus:ring-clay focus:border-clay
+                           placeholder:text-ink/30 transition-colors"
+                  />
+                </div>
+
+                <!-- Kecamatan / Lokasi -->
+                <div>
+                  <label for="form-lokasi" class="block text-sm font-semibold text-navy mb-1.5">
+                    Kecamatan / Lokasi Bangunan
+                  </label>
+                  <select
+                    id="form-lokasi"
+                    name="lokasi"
+                    class="w-full border border-ink/20 rounded-xl px-4 py-3 text-ink text-sm bg-white
+                           focus:outline-none focus:ring-2 focus:ring-clay focus:border-clay
+                           appearance-none transition-colors cursor-pointer"
+                  >
+                    <option value="">— Pilih kecamatan —</option>
+                    <option value="Kuta Utara (Canggu/Berawa/Seminyak)">Kuta Utara (Canggu/Berawa/Seminyak)</option>
+                    <option value="Kuta (Legian/Kuta/Tuban)">Kuta (Legian/Kuta/Tuban)</option>
+                    <option value="Kuta Selatan (Jimbaran/Uluwatu/Nusa Dua)">Kuta Selatan (Jimbaran/Uluwatu/Nusa Dua)</option>
+                    <option value="Mengwi">Mengwi</option>
+                    <option value="Abiansemal">Abiansemal</option>
+                    <option value="Petang">Petang</option>
+                    <option value="Lainnya">Lainnya (sebutkan di pesan)</option>
+                  </select>
+                </div>
+
+                <!-- Tipe bangunan -->
+                <div>
+                  <label for="form-tipe" class="block text-sm font-semibold text-navy mb-1.5">
+                    Tipe Bangunan
+                  </label>
+                  <select
+                    id="form-tipe"
+                    name="tipe"
+                    class="w-full border border-ink/20 rounded-xl px-4 py-3 text-ink text-sm bg-white
+                           focus:outline-none focus:ring-2 focus:ring-clay focus:border-clay
+                           appearance-none transition-colors cursor-pointer"
+                  >
+                    <option value="">— Pilih tipe —</option>
+                    <option value="Vila (usaha/sewaan)">Vila (usaha/sewaan)</option>
+                    <option value="Restoran / Kafe">Restoran / Kafe</option>
+                    <option value="Ruko / Komersial">Ruko / Komersial</option>
+                    <option value="Hotel / Penginapan">Hotel / Penginapan</option>
+                    <option value="Klinik / Fasilitas Kesehatan">Klinik / Fasilitas Kesehatan</option>
+                    <option value="Hunian (rumah tinggal)">Hunian (rumah tinggal)</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+
+                <!-- Status izin -->
+                <div>
+                  <label for="form-status" class="block text-sm font-semibold text-navy mb-1.5">
+                    Status Izin Saat Ini
+                  </label>
+                  <select
+                    id="form-status"
+                    name="status"
+                    class="w-full border border-ink/20 rounded-xl px-4 py-3 text-ink text-sm bg-white
+                           focus:outline-none focus:ring-2 focus:ring-clay focus:border-clay
+                           appearance-none transition-colors cursor-pointer"
+                  >
+                    <option value="">— Pilih status —</option>
+                    <option value="Belum ada izin sama sekali">Belum ada izin sama sekali</option>
+                    <option value="Ada IMB lama (sebelum PBG)">Ada IMB lama (sebelum PBG)</option>
+                    <option value="Ada PBG, belum ada SLF">Ada PBG, belum ada SLF</option>
+                    <option value="SLF ada tapi hampir habis">SLF ada tapi hampir habis (perpanjangan)</option>
+                    <option value="Kena penertiban Satpol PP">Kena penertiban Satpol PP / segel</option>
+                    <option value="Belum tahu / perlu cek">Belum tahu / perlu cek dulu</option>
+                  </select>
+                </div>
+
+                <!-- Pesan singkat -->
+                <div>
+                  <label for="form-pesan" class="block text-sm font-semibold text-navy mb-1.5">
+                    Pesan Singkat
+                  </label>
+                  <textarea
+                    id="form-pesan"
+                    name="pesan"
+                    rows="3"
+                    placeholder="Ceritakan kondisi bangunan Anda secara singkat..."
+                    class="w-full border border-ink/20 rounded-xl px-4 py-3 text-ink text-sm
+                           focus:outline-none focus:ring-2 focus:ring-clay focus:border-clay
+                           placeholder:text-ink/30 transition-colors resize-none"
+                  ></textarea>
+                </div>
+
+                <!-- Error state -->
+                <div id="form-error" class="hidden text-sm text-urgent font-medium rounded-lg bg-urgent/5 px-4 py-3" role="alert"></div>
+
+                <!-- Submit -->
+                <button
+                  type="submit"
+                  class="btn-primary w-full justify-center text-base py-4"
+                  data-track="form-submit"
+                >
+                  <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                  </svg>
+                  Kirim &amp; Dapatkan Respons via WhatsApp
+                </button>
+
+                <p class="text-center text-ink/40 text-xs">
+                  Dengan mengirim form ini, pesan akan terbuka di WhatsApp Anda secara otomatis.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section — id="faq" untuk deep-link dari homepage -->
+    <section id="faq" class="section bg-white">
+      <div class="container-content">
+        <div class="max-w-2xl mx-auto">
+          <h2 class="font-heading text-display-md text-navy text-center mb-3">
+            Pertanyaan yang Sering Kami Terima
+          </h2>
+          <p class="text-center text-ink/60 text-base mb-12">
+            12 pertanyaan paling umum — dijawab langsung dari pengalaman lapangan di Badung.
+          </p>
+          <!-- FaqAccordion dengan emitSchema=false — schema sudah ada di Base via jsonLd prop -->
+          <FaqAccordion items={faqItems} emitSchema={false} />
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+  <StickyWhatsApp />
+</Base>
+
+<script>
+  (function () {
+    var form    = document.getElementById('contact-form') as HTMLFormElement;
+    var hpField = document.getElementById('hp-field') as HTMLInputElement;
+    var errorEl = document.getElementById('form-error') as HTMLElement;
+
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Honeypot check
+      if (hpField && hpField.value) return;
+
+      var nama   = (document.getElementById('form-nama') as HTMLInputElement).value.trim();
+      var wa     = (document.getElementById('form-wa') as HTMLInputElement).value.trim();
+      var lokasi = (document.getElementById('form-lokasi') as HTMLSelectElement).value;
+      var tipe   = (document.getElementById('form-tipe') as HTMLSelectElement).value;
+      var status = (document.getElementById('form-status') as HTMLSelectElement).value;
+      var pesan  = (document.getElementById('form-pesan') as HTMLTextAreaElement).value.trim();
+
+      errorEl.classList.add('hidden');
+
+      if (!nama) {
+        errorEl.textContent = 'Nama wajib diisi.';
+        errorEl.classList.remove('hidden');
+        (document.getElementById('form-nama') as HTMLInputElement).focus();
+        return;
+      }
+      if (!wa) {
+        errorEl.textContent = 'Nomor WhatsApp wajib diisi.';
+        errorEl.classList.remove('hidden');
+        (document.getElementById('form-wa') as HTMLInputElement).focus();
+        return;
+      }
+
+      // Susun pesan WA prefill
+      var lines = ['Halo JKK, saya ingin konsultasi SLF/PBG.', ''];
+      lines.push('Nama: ' + nama);
+      lines.push('WhatsApp: ' + wa);
+      if (lokasi) lines.push('Lokasi/Kecamatan: ' + lokasi);
+      if (tipe)   lines.push('Tipe bangunan: ' + tipe);
+      if (status) lines.push('Status izin: ' + status);
+      if (pesan)  lines.push('\nKeterangan: ' + pesan);
+      lines.push('\nMohon informasi lebih lanjut. Terima kasih.');
+
+      var fullMsg = lines.join('\n');
+      var waUrl   = 'https://wa.me/6281353873296?text=' + encodeURIComponent(fullMsg);
+
+      // Track event
+      if (typeof (window as any).trackEvent === 'function') {
+        (window as any).trackEvent('form_submit', {
+          form_id: 'contact-form',
+          page_location: window.location.pathname,
+        });
+        (window as any).trackEvent('whatsapp_click', {
+          button_id: 'form-submit',
+          page_location: window.location.pathname,
+        });
+      }
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // WA link tracking
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var el = link as HTMLAnchorElement;
+        var buttonId = el.dataset.track || 'wa-kontak';
+        if (typeof (window as any).trackEvent === 'function') {
+          (window as any).trackEvent('whatsapp_click', {
+            button_id: buttonId,
+            page_location: window.location.pathname,
+          });
+        }
+      });
+    });
+  })();
+</script>

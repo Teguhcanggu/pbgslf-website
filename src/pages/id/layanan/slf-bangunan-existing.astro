@@ -1,0 +1,292 @@
+---
+import Base from '../../../layouts/Base.astro';
+import UrgencyBanner from '../../../components/UrgencyBanner.astro';
+import Header from '../../../components/Header.astro';
+import ProcessTimeline from '../../../components/ProcessTimeline.astro';
+import CtaSection from '../../../components/CtaSection.astro';
+import Footer from '../../../components/Footer.astro';
+import StickyWhatsApp from '../../../components/StickyWhatsApp.astro';
+
+const pageTitle = 'Urus SLF Bangunan Existing di Badung — Vila, Resto, Ruko';
+const pageDesc  = 'Bangunan sudah berdiri tanpa izin lengkap? Kami urus SLF + PBG retroaktif: as-built, pengkajian teknis, sidang SIMBG. Spesialis Badung. Konsultasi gratis.';
+const pagePath  = 'id/layanan/slf-bangunan-existing/';
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://pbgslf.com/id/" },
+    { "@type": "ListItem", "position": 2, "name": "Layanan", "item": "https://pbgslf.com/id/layanan/" },
+    { "@type": "ListItem", "position": 3, "name": "SLF Bangunan Existing", "item": "https://pbgslf.com/id/layanan/slf-bangunan-existing/" }
+  ]
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Pengurusan SLF Bangunan Existing",
+  "name": "SLF Bangunan Existing — Vila, Resto, Ruko & Kawasan",
+  "provider": { "@type": "ProfessionalService", "name": "Jiwa Karya Konsultan" },
+  "areaServed": { "@type": "AdministrativeArea", "name": "Kabupaten Badung" },
+  "description": "Pengurusan Sertifikat Laik Fungsi untuk bangunan yang sudah berdiri: as-built drawing, pengkajian teknis, pengajuan SIMBG. Spesialis Kabupaten Badung, Bali."
+};
+
+const timelineSteps = [
+  {
+    num: '01',
+    title: 'Konsultasi & Cek Kelayakan (Hari ke-0, Gratis)',
+    desc: 'Cek zonasi (RDTR Badung), status izin, dan kelayakan SLF. Jika tidak mungkin terbit, kami sampaikan jujur sejak awal.',
+  },
+  {
+    num: '02',
+    title: 'Survei & As-Built Drawing (Hari 1–14)',
+    desc: 'Pengukuran lapangan & gambar as-built ditandatangani arsitek berlisensi (sesuai Pergub Bali 34/2023). Untuk gambar yang hilang, kami buat ulang dari nol.',
+  },
+  {
+    num: '03',
+    title: 'Pengkajian Teknis / Audit (paralel)',
+    desc: 'Pemeriksaan struktur, arsitektur, MEP & proteksi kebakaran. Disusun jadi Laporan Pengkajian Teknis sebagai dasar SLF.',
+  },
+  {
+    num: '04',
+    title: 'Pengajuan & Sidang via SIMBG',
+    desc: 'Berkas diajukan; tahap konsultasi teknis maks. 5× dalam 28 hari kerja (PP 16/2021 Pasal 254 ayat 8). Kami hadir & mewakili di setiap sidang. Update mingguan via WhatsApp.',
+  },
+  {
+    num: '05',
+    title: 'SLF (+ PBG) Terbit & Diserahkan',
+    desc: 'Setelah retribusi PBG (jika ada) lunas, dokumen fisik diserahkan langsung ke Anda.',
+  },
+];
+
+const waLink = 'https://wa.me/6281353873296?text=Halo%20JKK%2C%20saya%20ingin%20konsultasi%20SLF%20bangunan%20existing.%20Lokasi%3A%20';
+---
+
+<Base
+  title={pageTitle}
+  description={pageDesc}
+  path={pagePath}
+  jsonLd={[serviceSchema, breadcrumbSchema]}
+>
+  <UrgencyBanner />
+  <Header currentPath="/id/layanan/slf-bangunan-existing/" />
+
+  <main id="main-content">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="bg-sand border-b border-ink/8">
+      <div class="container-content py-3">
+        <ol class="flex items-center gap-2 text-xs text-ink/50" role="list">
+          <li><a href="/id/" class="hover:text-navy transition-colors">Beranda</a></li>
+          <li aria-hidden="true" class="text-ink/30">/</li>
+          <li><a href="/id/layanan/" class="hover:text-navy transition-colors">Layanan</a></li>
+          <li aria-hidden="true" class="text-ink/30">/</li>
+          <li class="text-navy font-medium" aria-current="page">SLF Bangunan Existing</li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Hero / H1 block -->
+    <section class="section bg-navy text-white">
+      <div class="container-content max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-clay/20 text-clay text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
+          <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+          Layanan Utama
+        </div>
+
+        <h1 class="font-heading text-3xl md:text-4xl lg:text-5xl text-white leading-tight mb-6">
+          Urus SLF Bangunan Existing di Badung — Vila, Resto, Ruko &amp; Kawasan
+        </h1>
+
+        <p class="text-white/75 text-lg leading-relaxed mb-8 max-w-2xl">
+          Bangunan Anda sudah berdiri dan beroperasi — mungkin sudah bertahun-tahun. Tapi izinnya tidak lengkap,
+          IMB lama hilang, atau bangunan sudah berubah dari gambar aslinya. Lalu datang surat peringatan,
+          atau kabar penertiban di kawasan sebelah, atau email OTA soal verifikasi izin.
+          <strong class="text-white">Kami paham tekanan itu — dan kami menanganinya setiap hari.</strong>
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary text-base px-7 py-4"
+            data-track="slf-existing-hero-cta"
+          >
+            <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Kirim Kondisi Bangunan via WA — Cek Kelayakan Gratis
+          </a>
+          <a href="/id/harga/" class="btn-secondary text-base px-7 py-4">
+            Lihat Estimasi Biaya
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kabar baik -->
+    <section class="section bg-sand">
+      <div class="container-content max-w-3xl">
+        <div class="bg-white rounded-2xl p-8 md:p-10 border border-ink/8 shadow-card">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-success/10 flex items-center justify-center flex-shrink-0">
+              <svg aria-hidden="true" class="w-5 h-5 text-success" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h2 class="font-heading font-semibold text-navy text-xl">Kabar Baiknya</h2>
+          </div>
+          <p class="text-ink/80 leading-relaxed">
+            Bangunan yang sudah berdiri <strong class="text-navy">tetap bisa dilegalkan</strong>.
+            PP 16/2021 (Pasal 285) mengatur jalur SLF untuk bangunan <em>existing</em>.
+            Jika belum punya PBG/IMB, PBG dan SLF dapat diproses <strong class="text-navy">sekaligus</strong>
+            melalui SIMBG. Anda tidak perlu membongkar bangunan — yang dibutuhkan adalah
+            <strong class="text-navy">pembuktian teknis</strong> bahwa bangunan aman dan sesuai tata ruang.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proses 5 langkah -->
+    <section class="section bg-white">
+      <div class="container-content">
+        <div class="max-w-3xl mx-auto">
+          <h2 class="font-heading text-display-md text-navy mb-3">
+            Proses 5 Langkah Kami
+          </h2>
+          <p class="text-ink/60 text-base mb-12">
+            Dari konsultasi pertama hingga dokumen SLF di tangan Anda — kami dampingi penuh setiap tahap.
+          </p>
+          <ProcessTimeline steps={timelineSteps} />
+        </div>
+      </div>
+    </section>
+
+    <!-- Deliverables -->
+    <section class="section bg-sand">
+      <div class="container-content max-w-3xl">
+        <h2 class="font-heading text-display-md text-navy mb-3">
+          Yang Anda Terima
+        </h2>
+        <p class="text-ink/60 text-base mb-10">
+          Semua dokumen teknis yang dibutuhkan untuk kepatuhan hukum bangunan Anda.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {[
+            {
+              title: 'As-Built Drawing Lengkap',
+              desc: 'Gambar arsitektur, struktur, dan MEP yang mencerminkan kondisi bangunan sesungguhnya, ditandatangani arsitek berlisensi IAI sesuai Pergub Bali 34/2023.',
+            },
+            {
+              title: 'Laporan Pengkajian Teknis',
+              desc: 'Laporan kelaikan fungsi bangunan: struktur, proteksi kebakaran, aksesibilitas, dan MEP — dokumen wajib untuk pengajuan SLF di SIMBG.',
+            },
+            {
+              title: 'Dokumen SLF (& PBG)',
+              desc: 'Sertifikat Laik Fungsi resmi dari dinas, beserta PBG bila diproses bersamaan. Dokumen fisik diserahkan langsung kepada Anda.',
+            },
+            {
+              title: 'Pendampingan Penuh',
+              desc: 'Hadir di setiap sidang SIMBG, koordinasi aktif dengan dinas, dan update status berkala via WhatsApp sampai dokumen di tangan.',
+            },
+          ].map((item) => (
+            <div class="bg-white rounded-xl p-6 border border-ink/8 shadow-card flex gap-4">
+              <div class="flex-shrink-0 mt-0.5">
+                <div class="w-7 h-7 rounded-md bg-navy/10 flex items-center justify-center">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5 text-navy" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-heading font-semibold text-navy text-base mb-1.5">{item.title}</h3>
+                <p class="text-ink/65 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Tipe bangunan yang kami tangani -->
+    <section class="section bg-white">
+      <div class="container-content max-w-3xl">
+        <h2 class="font-heading text-display-md text-navy mb-3">
+          Tipe Bangunan yang Kami Tangani
+        </h2>
+        <p class="text-ink/60 text-base mb-10">
+          Spesialis di Kabupaten Badung — area Canggu, Seminyak, Kerobokan, Umalas, Jimbaran, Uluwatu.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {['Vila hunian & komersial', 'Pondok wisata & guesthouse', 'Restoran & kafe', 'Klinik & fasilitas kesehatan', 'Ruko & bangunan kantor', 'Fasilitas olahraga', 'Kawasan multi-unit', 'Hotel & akomodasi'].map((type) => (
+            <div class="flex items-center gap-2.5 bg-sand rounded-lg px-4 py-3 text-sm font-medium text-ink">
+              <div class="w-1.5 h-1.5 rounded-full bg-clay flex-shrink-0"></div>
+              {type}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Internal links -->
+    <section class="section-sm bg-sand">
+      <div class="container-content max-w-3xl">
+        <h2 class="font-heading text-xl text-navy mb-6">Layanan Terkait</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="/id/harga/" class="flex items-center gap-4 bg-white rounded-xl p-5 border border-ink/8 hover:border-clay/40 hover:shadow-card transition-all group">
+            <div class="w-10 h-10 rounded-lg bg-clay/10 flex items-center justify-center flex-shrink-0">
+              <svg aria-hidden="true" class="w-5 h-5 text-clay" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-heading font-semibold text-navy text-sm group-hover:text-clay transition-colors">Estimasi Biaya SLF</p>
+              <p class="text-ink/55 text-xs mt-0.5">Transparan per m² — tanpa biaya tersembunyi</p>
+            </div>
+          </a>
+          <a href="/id/fast-track-penertiban/" class="flex items-center gap-4 bg-white rounded-xl p-5 border border-ink/8 hover:border-urgent/40 hover:shadow-card transition-all group">
+            <div class="w-10 h-10 rounded-lg bg-urgent/10 flex items-center justify-center flex-shrink-0">
+              <svg aria-hidden="true" class="w-5 h-5 text-urgent" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-heading font-semibold text-navy text-sm group-hover:text-urgent transition-colors">Fast-Track Penertiban</p>
+              <p class="text-ink/55 text-xs mt-0.5">Kena Pol PP Line? Penanganan prioritas</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA penutup -->
+    <CtaSection
+      headline="Kirim Kondisi Bangunan Anda via WhatsApp — Cek Kelayakan Gratis"
+      subtext="Sampaikan zona, tipe bangunan, dan status izin saat ini. Kami respons dalam 1 hari kerja dan jujur jika izin tidak mungkin terbit."
+      ctaLabel="Konsultasi Gratis via WhatsApp"
+      ctaHref={waLink}
+      variant="navy"
+    />
+  </main>
+
+  <Footer />
+  <StickyWhatsApp />
+</Base>
+
+<script>
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var el = link as HTMLAnchorElement;
+      if (typeof (window as any).trackEvent === 'function') {
+        (window as any).trackEvent('whatsapp_click', {
+          button_id: el.dataset.track || 'wa-link',
+          page_location: window.location.pathname,
+        });
+      }
+    });
+  });
+</script>

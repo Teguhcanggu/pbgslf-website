@@ -1,0 +1,21 @@
+# dependencies & build
+node_modules/
+dist/
+.astro/
+
+# OS
+.DS_Store
+
+# env & secrets — JANGAN PERNAH commit
+.env
+.env.*
+*.key
+*.pem
+*.token
+secret*
+*credentials*
+
+# logs & cache
+*.log
+.cache/
+.wrangler/

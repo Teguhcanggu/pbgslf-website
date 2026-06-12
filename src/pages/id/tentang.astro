@@ -1,0 +1,234 @@
+---
+import Base from '../../layouts/Base.astro';
+import UrgencyBanner from '../../components/UrgencyBanner.astro';
+import Header from '../../components/Header.astro';
+import TrustBadgeRow from '../../components/TrustBadgeRow.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import Footer from '../../components/Footer.astro';
+import StickyWhatsApp from '../../components/StickyWhatsApp.astro';
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://pbgslf.com/id/" },
+    { "@type": "ListItem", "position": 2, "name": "Tentang Kami", "item": "https://pbgslf.com/id/tentang/" },
+  ],
+};
+
+// Nilai 4 kartu — verbatim PRD §4.4
+const values = [
+  {
+    icon: 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+    title: 'Jujur',
+    desc: 'Kami sampaikan kelayakan sejak awal — termasuk jika izin tidak mungkin terbit di kondisi tertentu, sebelum ada komitmen biaya.',
+  },
+  {
+    icon: 'M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z',
+    title: 'Transparan',
+    desc: 'Fee disampaikan di awal, dirinci antara jasa konsultan, pengujian teknis, dan retribusi resmi. Tidak ada biaya tersembunyi.',
+  },
+  {
+    icon: 'M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z',
+    title: 'Update Aktif',
+    desc: 'Kami beri update berkala via WhatsApp selama proses berlangsung — status sidang SIMBG, dokumen yang dibutuhkan, dan perkembangan terbaru.',
+  },
+  {
+    icon: 'M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802',
+    title: 'Bilingual',
+    desc: 'Tim kami berkomunikasi dalam Bahasa Indonesia dan English — melayani pemilik WNA via PT PMA maupun warga lokal dengan standar yang sama.',
+  },
+];
+---
+
+<Base
+  title="Tentang JKK — Konsultan SLF Dipimpin Arsitek IAI di Badung"
+  description="Jiwa Karya Konsultan dipimpin Ar. Ir. I Made Teguh Budiana, IAI. Spesialis SLF bangunan existing Badung sejak 2021. Otoritas teknis, bukan calo izin."
+  path="id/tentang/"
+  jsonLd={breadcrumbSchema}
+>
+  <UrgencyBanner />
+  <Header currentPath="/id/tentang/" />
+
+  <main id="main-content">
+
+    <!-- Page hero -->
+    <section class="section bg-navy text-white">
+      <div class="container-content max-w-3xl">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex items-center gap-2 text-xs text-white/40" role="list">
+            <li><a href="/id/" class="hover:text-white/70 transition-colors">Beranda</a></li>
+            <li aria-hidden="true"><span class="mx-1">/</span></li>
+            <li class="text-white/70" aria-current="page">Tentang Kami</li>
+          </ol>
+        </nav>
+
+        <h1 class="font-heading text-display-lg md:text-display-xl text-white mb-5 leading-tight">
+          Konsultan SLF yang Dipimpin Arsitek —<br class="hidden md:block" />
+          Bukan Calo Izin
+        </h1>
+        <p class="text-white/70 text-lg leading-relaxed max-w-2xl">
+          Kami berbeda dari "jasa urus izin" pada umumnya: setiap pekerjaan teknis kami
+          berakar pada keahlian arsitektur yang sesungguhnya.
+        </p>
+      </div>
+    </section>
+
+    <!-- Trust badge strip -->
+    <TrustBadgeRow />
+
+    <!-- Body utama — verbatim PRD §4.4 -->
+    <section class="section bg-sand">
+      <div class="container-content max-w-3xl">
+
+        <!-- Blok narasi perusahaan -->
+        <div class="bg-white rounded-2xl shadow-card border border-ink/8 p-8 md:p-12 mb-10">
+          <p class="text-ink/70 text-base leading-relaxed mb-5">
+            <strong class="text-navy">Jiwa Karya Konsultan (JKK)</strong> didirikan pada
+            <strong class="text-navy">2021</strong> dan dipimpin oleh
+            <strong class="text-navy">Ar. Ir. I Made Teguh Budiana, S.T., IAI</strong> —
+            arsitek berlisensi <strong>Ikatan Arsitek Indonesia (IAI)</strong> dan ber-<strong>STRA</strong>,
+            terdaftar di <strong>DPMPTSP Badung</strong>.
+          </p>
+
+          <p class="text-ink/70 text-base leading-relaxed mb-5">
+            Kami berbeda dari "jasa urus izin" pada umumnya: setiap pekerjaan teknis kami berakar
+            pada keahlian arsitektur yang sesungguhnya.
+            <strong class="text-navy">Peraturan Gubernur Bali No. 34 Tahun 2023 tentang Lisensi Arsitek</strong>
+            mewajibkan arsitek berlisensi untuk menangani gambar teknis perizinan di Bali —
+            dan JKK memenuhi syarat ini secara penuh.
+          </p>
+
+          <p class="text-ink/70 text-base leading-relaxed">
+            Fokus kami jelas: <strong class="text-navy">SLF bangunan existing di Kabupaten Badung.</strong>
+            Kami menangani vila tunggal, cluster multi-unit, ruko, klinik, restoran, fasilitas olahraga,
+            hingga kawasan realestat — di kawasan premium Bali Selatan seperti Canggu, Seminyak,
+            Kerobokan, Umalas, Jimbaran, dan Uluwatu.
+          </p>
+        </div>
+
+        <!-- Blok founder -->
+        <div class="bg-navy rounded-2xl shadow-card p-8 md:p-12 mb-10 text-white">
+          <div class="flex flex-col md:flex-row items-start gap-8">
+
+            <!-- Avatar placeholder -->
+            <div
+              class="w-24 h-24 rounded-2xl bg-white/10 flex items-center justify-center flex-shrink-0
+                     border border-white/20"
+              aria-hidden="true"
+            >
+              <svg class="w-10 h-10 text-white/40" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+            </div>
+
+            <!-- Konten founder -->
+            <div class="flex-1">
+              <p class="text-white/50 text-xs font-semibold uppercase tracking-wider mb-2">Founder & Principal Consultant</p>
+              <h2 class="font-heading font-bold text-white text-xl md:text-2xl mb-1 leading-tight">
+                Ar. Ir. I Made Teguh Budiana, S.T.
+              </h2>
+              <p class="text-clay text-sm font-semibold mb-5">IAI · STRA · Terdaftar DPMPTSP Badung</p>
+
+              <!-- Tesis founder — brand-voice signature -->
+              <blockquote class="border-l-2 border-clay pl-5 mb-5">
+                <p class="text-white/80 text-base leading-relaxed italic">
+                  "Arsitektur tidak berhenti di gambar. Sebuah bangunan baru benar-benar selesai
+                  ketika ia berdiri dengan dasar hukum yang kuat — laik fungsi, berizin, dan aman untuk ditempati."
+                </p>
+              </blockquote>
+
+              <p class="text-white/70 text-sm leading-relaxed">
+                Dengan latar belakang arsitektur formal dan pengalaman langsung di lapangan perizinan Badung,
+                Teguh memimpin setiap proyek dengan pendekatan teknis yang mendalam —
+                bukan sekadar pengurusan administrasi.
+              </p>
+
+              <!-- Trust indicators founder -->
+              <div class="mt-5 flex flex-wrap gap-2">
+                {[
+                  'Arsitek Berlisensi IAI',
+                  'Ber-STRA',
+                  'Terdaftar DPMPTSP Badung',
+                  'Berpengalaman sejak 2021',
+                ].map((badge) => (
+                  <span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 rounded-lg px-3 py-1.5 text-xs font-medium text-white/80">
+                    <svg aria-hidden="true" class="w-3 h-3 text-clay" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {badge}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 nilai -->
+        <h2 class="font-heading font-semibold text-navy text-xl mb-6 text-center">Nilai Kami</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
+          {values.map(({ icon, title, desc }) => (
+            <div class="bg-white rounded-2xl p-7 shadow-card border border-ink/8">
+              <div class="w-10 h-10 rounded-lg bg-clay/10 flex items-center justify-center mb-5">
+                <svg aria-hidden="true" class="w-5 h-5 text-clay" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d={icon} />
+                </svg>
+              </div>
+              <h3 class="font-heading font-semibold text-navy text-base mb-2">{title}</h3>
+              <p class="text-ink/70 text-sm leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <!-- Track record strip -->
+        <div class="bg-navy rounded-2xl p-7 md:p-10 text-white mb-2">
+          <h2 class="font-heading font-semibold text-white text-lg mb-6 text-center">Rekam Jejak</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            {[
+              { angka: '100+', label: 'Proyek perizinan' },
+              { angka: '2021', label: 'Berdiri sejak' },
+              { angka: 'IAI', label: 'Lisensi arsitek' },
+              { angka: 'Badung', label: 'Fokus wilayah' },
+            ].map(({ angka, label }) => (
+              <div>
+                <p class="font-heading font-bold text-clay text-2xl md:text-3xl mb-1">{angka}</p>
+                <p class="text-white/60 text-xs">{label}</p>
+              </div>
+            ))}
+          </div>
+          <p class="text-center text-white/40 text-xs mt-5">
+            "100+ proyek perizinan sejak 2021"
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <CtaSection
+      headline="Konsultasi langsung dengan tim kami via WhatsApp"
+      subtext="Ceritakan kondisi bangunan Anda. Kami respons dalam 1 hari kerja."
+      ctaLabel="Chat WhatsApp: 0813-5387-3296"
+      ctaHref="https://wa.me/6281353873296?text=Halo%20JKK%2C%20saya%20ingin%20konsultasi%20tentang%20SLF%20bangunan%20saya.%20Bisa%20dibantu%3F"
+      variant="sand"
+    />
+  </main>
+
+  <Footer />
+  <StickyWhatsApp />
+</Base>
+
+<script>
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var el = link as HTMLAnchorElement;
+      var buttonId = el.dataset.track || 'wa-tentang';
+      if (typeof (window as any).trackEvent === 'function') {
+        (window as any).trackEvent('whatsapp_click', {
+          button_id: buttonId,
+          page_location: window.location.pathname,
+        });
+      }
+    });
+  });
+</script>

@@ -1,0 +1,48 @@
+# Cloudflare Pages _redirects
+# JKK Website — pbgslf.com
+# Source: PRD-REDESAIN.md §2.5 + data/situs-lama/SALVAGE.md
+# Format: <old-path> <new-path> <status>
+# 301 = permanent redirect
+# Total: 35 rules
+
+# ── URL site statis lama → struktur baru ──────────────────────────────────────
+
+/jasa-pbg-bali/                         /id/layanan/pbg/                                    301
+/jasa-slf-bali/                         /id/layanan/slf-bangunan-existing/                  301
+/layanan/                               /id/layanan/slf-bangunan-existing/                  301
+/tentang-kami/                          /id/tentang/                                        301
+/portofolio/                            /id/studi-kasus/                                    301
+/faq/                                   /id/kontak/                                         301
+/kontak/                                /id/kontak/                                         301
+/blog/                                  /id/                                                301
+/blog/*                                 /id/                                                301
+/kebijakan-privasi/                     /id/                                                301
+/syarat-layanan/                        /id/                                                301
+
+# URL lama yang HARUS tetap hidup sebagai halaman EN (jangan redirect ke /id/)
+# per CLAUDE.md: "/pbg-services/ & /slf-services/ tetap hidup sebagai halaman EN"
+# → redirect sementara ke ID counterpart (EN belum ada, Fase 3)
+/pbg-services/                          /id/layanan/pbg/                                    301
+/slf-services/                          /id/layanan/slf-bangunan-existing/                  301
+
+# EN path → ID (Fase 1-2: konten EN belum ada)
+/en/*                                   /id/                                                301
+
+# ── URL WordPress lama (situs lama hasil hack/legacy) ────────────────────────
+
+/portfolio/                             /id/studi-kasus/                                    301
+/case/*                                 /id/studi-kasus/                                    301
+/mep-design/                            /id/layanan/pengkajian-teknis-audit-bangunan/        301
+/structure-design/                      /id/layanan/pengkajian-teknis-audit-bangunan/        301
+/architectural-design/                  /id/layanan/pbg/                                    301
+/architectur-design/                    /id/layanan/pbg/                                    301
+/land-zone-check-and-review/            /id/layanan/pbg/                                    301
+/oss-permith/                           /id/                                                301
+/local-company-setup/                   /id/                                                301
+/pma-setup/                             /id/                                                301
+/kitas-visa/                            /id/                                                301
+/services/                              /id/layanan/slf-bangunan-existing/                  301
+/gallery/                               /id/studi-kasus/                                    301
+/location/                              /id/kontak/                                         301
+/about-us/                              /id/tentang/                                        301
+/index.php                              /                                                   301

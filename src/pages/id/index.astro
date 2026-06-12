@@ -1,0 +1,259 @@
+---
+import Base from '../../layouts/Base.astro';
+import UrgencyBanner from '../../components/UrgencyBanner.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import TrustBadgeRow from '../../components/TrustBadgeRow.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import Footer from '../../components/Footer.astro';
+import StickyWhatsApp from '../../components/StickyWhatsApp.astro';
+import { services } from '../../data/services';
+import { faqItems } from '../../data/faq';
+
+// First 6 FAQ items on homepage
+const homeFaq = faqItems.slice(0, 6);
+---
+
+<Base
+  title="Jasa SLF Bangunan Existing Badung | Arsitek IAI — JKK"
+  description="Spesialis SLF bangunan existing di Badung, Bali. Dipimpin arsitek berlisensi IAI. Tangani vila kena penertiban & deadline OTA. Konsultasi gratis via WhatsApp."
+  path="id/"
+>
+  <UrgencyBanner />
+  <Header currentPath="/id/" />
+
+  <main id="main-content">
+    <!-- Hero -->
+    <Hero />
+
+    <!-- Trust badge strip -->
+    <TrustBadgeRow />
+
+    <!-- Value Props (bento grid) — verbatim PRD §4.1 "3 Value Props" -->
+    <section class="section bg-sand">
+      <div class="container-content">
+        <h2 class="font-heading text-display-md text-navy text-center mb-3">
+          Mengapa JKK?
+        </h2>
+        <p class="text-center text-ink/60 text-base mb-12 max-w-xl mx-auto">
+          Bukan sekadar "jasa urus izin" — kami konsultan teknis yang dipimpin arsitek berlisensi.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <!-- Value prop 1 -->
+          <div class="bg-white rounded-2xl p-7 shadow-card border border-ink/8">
+            <div class="w-10 h-10 rounded-lg bg-navy/10 flex items-center justify-center mb-5">
+              <svg aria-hidden="true" class="w-5 h-5 text-navy" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-navy text-lg mb-3">
+              Otoritas Teknis, Bukan Calo Izin
+            </h3>
+            <p class="text-ink/70 text-sm leading-relaxed">
+              Founder adalah arsitek berlisensi IAI &amp; ber-STRA. Pergub Bali No.&nbsp;34/2023 mewajibkan arsitek berlisensi untuk gambar teknis perizinan &mdash; JKK memenuhinya penuh.
+            </p>
+          </div>
+
+          <!-- Value prop 2 -->
+          <div class="bg-white rounded-2xl p-7 shadow-card border border-ink/8">
+            <div class="w-10 h-10 rounded-lg bg-clay/10 flex items-center justify-center mb-5">
+              <svg aria-hidden="true" class="w-5 h-5 text-clay" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-navy text-lg mb-3">
+              Spesialis Badung &amp; Bangunan Existing
+            </h3>
+            <p class="text-ink/70 text-sm leading-relaxed">
+              Kami fokus pada SLF retroaktif: as-built drawing, pengkajian teknis, hingga sidang SIMBG. Paham zonasi RDTR tiap kecamatan Badung.
+            </p>
+          </div>
+
+          <!-- Value prop 3 -->
+          <div class="bg-white rounded-2xl p-7 shadow-card border border-ink/8">
+            <div class="w-10 h-10 rounded-lg bg-urgent/10 flex items-center justify-center mb-5">
+              <svg aria-hidden="true" class="w-5 h-5 text-urgent" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-semibold text-navy text-lg mb-3">
+              Respons Cepat untuk Kasus Mendesak
+            </h3>
+            <p class="text-ink/70 text-sm leading-relaxed">
+              Kena Pol PP Line? Terancam delisting OTA? Kami beri penanganan prioritas dan update aktif via WhatsApp.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Services bento grid -->
+    <section class="section bg-white">
+      <div class="container-content">
+        <h2 class="font-heading text-display-md text-navy text-center mb-3">
+          Layanan Kami
+        </h2>
+        <p class="text-center text-ink/60 text-base mb-12 max-w-xl mx-auto">
+          Spesialisasi penuh di perizinan bangunan Kabupaten Badung — dari pengkajian teknis hingga dokumen di tangan Anda.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {services.map((svc) => (
+            <ServiceCard
+              title={svc.title}
+              description={svc.shortDesc}
+              href={svc.href}
+              icon={svc.icon}
+              badge={svc.badge}
+            />
+          ))}
+        </div>
+
+        <!-- Fast-Track callout -->
+        <div class="mt-8 rounded-2xl bg-navy text-white p-7 md:p-10 flex flex-col md:flex-row items-start md:items-center gap-6">
+          <div class="w-12 h-12 rounded-xl bg-urgent/20 flex items-center justify-center flex-shrink-0">
+            <svg aria-hidden="true" class="w-6 h-6 text-urgent" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-heading font-semibold text-white text-lg md:text-xl mb-1.5">
+              Kena Penertiban? Butuh Fast-Track?
+            </h3>
+            <p class="text-white/70 text-sm leading-relaxed">
+              Pol PP Line, surat peringatan, atau ancaman delisting OTA 1 Agustus 2026 — kami tangani sebagai prioritas dengan respons dalam 1 hari kerja.
+            </p>
+          </div>
+          <a
+            href="/id/fast-track-penertiban/"
+            class="flex-shrink-0 inline-flex items-center gap-2 bg-urgent hover:bg-[#9b2f24]
+                   text-white font-semibold text-sm px-5 py-3 rounded-lg transition-colors"
+          >
+            Fast-Track Sekarang
+            <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- "Kapan Anda Butuh Kami" — 4 cards, verbatim PRD §4.1 -->
+    <section class="section bg-sand">
+      <div class="container-content">
+        <h2 class="font-heading text-display-md text-navy text-center mb-3">
+          Kapan Anda Butuh Kami
+        </h2>
+        <p class="text-center text-ink/60 text-base mb-12 max-w-lg mx-auto">
+          Jika salah satu dari situasi ini menggambarkan kondisi Anda, saatnya bertindak.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+          {[
+            {
+              icon: 'M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z',
+              color: 'text-urgent',
+              bg: 'bg-urgent/8',
+              text: 'Vila saya kena Pol PP Line / surat peringatan.',
+            },
+            {
+              icon: 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5',
+              color: 'text-urgent',
+              bg: 'bg-urgent/8',
+              text: 'Listing saya terancam dihapus OTA per 1 Agustus 2026.',
+            },
+            {
+              icon: 'M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z',
+              color: 'text-clay',
+              bg: 'bg-clay/8',
+              text: 'Saya mau jual/agunkan properti, bank minta SLF.',
+            },
+            {
+              icon: 'M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99',
+              color: 'text-clay',
+              bg: 'bg-clay/8',
+              text: 'SLF lama saya hampir habis (wajib perpanjang tiap 5 tahun).',
+            },
+          ].map(({ icon, color, bg, text }) => (
+            <div class={`flex items-start gap-4 rounded-xl ${bg} p-5 border border-transparent`}>
+              <div class="flex-shrink-0 mt-0.5">
+                <svg aria-hidden="true" class={`w-5 h-5 ${color}`} fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d={icon} />
+                </svg>
+              </div>
+              <p class="text-ink font-medium text-sm md:text-base leading-relaxed">{text}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="text-center mt-10">
+          <a
+            href="https://wa.me/6281353873296?text=Halo%20JKK%2C%20saya%20butuh%20bantuan%20SLF%20untuk%20bangunan%20saya."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary text-base px-8 py-4"
+            data-track="need-us-cta"
+          >
+            <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Ceritakan Kondisi Bangunan Anda
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ section (first 6) -->
+    <section class="section bg-white">
+      <div class="container-content">
+        <div class="max-w-2xl mx-auto">
+          <h2 class="font-heading text-display-md text-navy text-center mb-3">
+            Pertanyaan yang Sering Kami Terima
+          </h2>
+          <p class="text-center text-ink/60 text-base mb-12">
+            Jawaban langsung dari pengalaman lapangan kami di Badung.
+          </p>
+          <FaqAccordion items={homeFaq} emitSchema={true} />
+
+          <div class="mt-8 text-center">
+            <a href="/id/kontak/#faq" class="text-clay font-semibold text-sm hover:text-[#a85e2e] transition-colors">
+              Lihat semua pertanyaan &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA — verbatim PRD §4.1 -->
+    <CtaSection
+      headline="Konsultasi pertama gratis untuk cek kelayakan."
+      subtext="Sampaikan kondisi properti Anda — zona, tipe bangunan, status izin saat ini. Kami respons dalam 1 hari kerja."
+      ctaLabel="Chat WhatsApp: 0813-5387-3296"
+      variant="navy"
+    />
+  </main>
+
+  <Footer />
+  <StickyWhatsApp />
+</Base>
+
+<script>
+  // WA click tracking for all wa.me links
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var el = link as HTMLAnchorElement;
+      var buttonId = el.dataset.track || 'wa-link';
+      if (typeof (window as any).trackEvent === 'function') {
+        (window as any).trackEvent('whatsapp_click', {
+          button_id: buttonId,
+          page_location: window.location.pathname,
+        });
+      }
+    });
+  });
+</script>

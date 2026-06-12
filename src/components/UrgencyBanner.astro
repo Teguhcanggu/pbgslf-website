@@ -1,0 +1,68 @@
+---
+// UrgencyBanner — sticky top, dark navy + urgent accent, dismissable via localStorage
+// Facts sourced: PRD §1.3 [FAKTA]
+const waLink = 'https://wa.me/6281353873296?text=Halo%20JKK%2C%20saya%20ingin%20cek%20kelayakan%20SLF%20properti%20saya.';
+---
+
+<div
+  id="urgency-banner"
+  class="relative z-50 bg-navy text-white py-2.5 px-4 text-center text-sm leading-snug"
+  role="alert"
+  aria-label="Peringatan urgensi SLF"
+>
+  <div class="container-content flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-1">
+    <span class="flex items-center gap-2">
+      <!-- Warning icon SVG -->
+      <svg aria-hidden="true" class="w-4 h-4 text-urgent flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+      </svg>
+      <strong class="font-semibold text-urgent">194 bangunan ditindak Satpol PP Badung sepanjang 2025.</strong>
+      <span class="text-white/80">Deadline delisting OTA: <strong class="text-white">1 Agustus 2026.</strong></span>
+    </span>
+    <a
+      href={waLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex-shrink-0 text-clay font-semibold underline underline-offset-2 hover:text-[#e08050] transition-colors"
+    >
+      Cek kelayakan gratis &rarr;
+    </a>
+  </div>
+
+  <!-- Dismiss button -->
+  <button
+    id="urgency-banner-close"
+    type="button"
+    class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-white/60 hover:text-white transition-colors rounded focus-visible:ring-1 focus-visible:ring-white"
+    aria-label="Tutup banner urgensi"
+  >
+    <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </button>
+</div>
+
+<script>
+  (function () {
+    var STORAGE_KEY = 'jkk_urgency_dismissed_v1';
+    var banner = document.getElementById('urgency-banner');
+    var closeBtn = document.getElementById('urgency-banner-close');
+
+    if (!banner) return;
+
+    // Hide if previously dismissed
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === '1') {
+        banner.style.display = 'none';
+        return;
+      }
+    } catch (_) {}
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        banner.style.display = 'none';
+        try { localStorage.setItem(STORAGE_KEY, '1'); } catch (_) {}
+      });
+    }
+  })();
+</script>
